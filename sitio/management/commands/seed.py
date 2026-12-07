@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from sitio.models import Profile, Experience, Education, Course, Skill, Project, Link
+from sitio.models import Profile, Experience, Education, Course, Skill, Project, Industry, Engagement, Link
 
 SUMMARY = (
     "Senior Management Consultant & Project Leader based in Buenos Aires, Argentina, with 15+ years of experience "
@@ -140,12 +140,339 @@ SKILL_LOGOS = {
     "Git": "sitio/logos/tech-git.svg",
 }
 
+INDUSTRIES_PAYLOAD = [
+    {
+        "slug": "automotive-assembly",
+        "name": "Automotive & Assembly",
+        "short_name": "Automotive",
+        "sector_group": "industrial",
+        "icon_key": "automotive",
+        "image": "sitio/industries/industry_automotive_assembly.png",
+        "description": (
+            "Helping automotive manufacturers, suppliers, and industrial leaders navigate quality systems, "
+            "product development, and operational excellence."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Global Automotive Safety Glass Manufacturer",
+                "role": "Process & Quality System Analyst",
+                "objectives": (
+                    "Ensure manufacturing plant compliance with international automotive quality and environmental "
+                    "standards (ISO/TS 16949, IATF 16949, ISO 14001) and strict OEM-specific requirements across "
+                    "product development and production."
+                ),
+                "achievements": [
+                    "Implemented and achieved **Quality Systems Basics (QSB)** and **Q1 OEM quality certifications**.",
+                    "Facilitated **Kaizen** continuous improvement workshops and daily **QRQC (Quick Response Quality Control)** root-cause problem-solving routines.",
+                    "Supported international product safety homologations (**IRAM/AITA 1H3**) and **APQP / FMEA** control plans across supplier and internal audits.",
+                ],
+                "tags": ["ISO/TS 16949", "APQP", "FMEA", "QRQC", "Kaizen", "ISO 14001"],
+            },
+        ],
+    },
+    {
+        "slug": "consumer-packaged-goods",
+        "name": "Consumer Packaged Goods (CPG)",
+        "short_name": "CPG",
+        "sector_group": "industrial",
+        "icon_key": "cpg",
+        "image": "sitio/industries/industry_cpg_manufacturing.png",
+        "description": (
+            "Helping consumer packaged goods organizations use operational analytics, S&OP, and lean manufacturing "
+            "to optimize supply chains and drive commercial growth."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Leading Global Beverage & Consumer Goods Company",
+                "role": "Supply Chain, Sourcing & Procurement / PMO Consultant",
+                "objectives": (
+                    "Optimize SKU production allocation, inventory, and bottling network productivity across regional "
+                    "operations, and coordinate cross-functional commercial/marketing anniversary campaigns."
+                ),
+                "achievements": [
+                    "Built operating demand models across the bottler network to re-allocate SKU production and inventory, identifying productivity outliers and **P&L savings opportunities**.",
+                    "Managed weekly **S&OP KPIs**, rolling production plans, and executive monthly reporting.",
+                    "Facilitated cross-functional PMO workshops (innovation, digital, customer, production) for a **100th-anniversary product line campaign** and regional meal-pairing initiatives.",
+                ],
+                "tags": ["S&OP", "Supply Chain", "Demand Modeling", "Lean Manufacturing", "PMO"],
+            },
+            {
+                "client_profile": "Global Tobacco & FMCG Multinational",
+                "role": "Jr. Process Engineer *(Selected among 2,955 candidates for a 10–12 member immersion program)*",
+                "objectives": (
+                    "Ensure manufacturing line compliance, safety (EHS), quality, and waste reduction aligned with "
+                    "production plans and controllable cost budgets."
+                ),
+                "achievements": [
+                    "Co-designed, financially modeled (ROI, Payback), and executed a **~USD 1M** technology and capacity investment project delivering **USD 400K–500K/year in savings**.",
+                    "Supported the rollout of **Lean Manufacturing**, **Total Quality**, and **Total Productive Maintenance (TPM)** initiatives.",
+                ],
+                "tags": ["Process Engineering", "ROI / Payback", "TPM", "Lean", "EHS"],
+            },
+        ],
+    },
+    {
+        "slug": "agriculture-agribusiness",
+        "name": "Agriculture & Agribusiness",
+        "short_name": "Agribusiness",
+        "sector_group": "industrial",
+        "icon_key": "agribusiness",
+        "image": "sitio/industries/industry_agriculture_agribusiness.png",
+        "description": (
+            "Accelerating sustainable growth and delivering transformational impact for food and agriculture "
+            "organizations by modernizing operations and quality standards."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Diversified Industrial Holding — Sugar & Alcohol Refinery",
+                "role": "Project & Portfolio Management Consultant",
+                "objectives": (
+                    "Modernize and revamp an aging sugar factory and alcohol refinery through bottleneck analysis, "
+                    "process re-engineering, capital project governance, and food safety standardization."
+                ),
+                "achievements": [
+                    "Implemented **PMI methodology** for a **USD 7M+ capital-intensive investment plan**, increasing plant capacity, productivity, and product quality.",
+                    "Established Food Safety, Quality, and EHS standards for the first time at the facility (**GMP, PAS 223, ISO 22000, FSSC 22000, GFSI, HACCP, ISO 14001, OHSAS 18001**).",
+                    "Enabled onboarding of major enterprise clients and international export certifications (**FERA Science Limited**), driving top-line revenue growth.",
+                ],
+                "tags": ["PMI", "CAPEX Governance", "Process Re-engineering", "FSSC 22000", "MS Project"],
+            },
+        ],
+    },
+    {
+        "slug": "travel-logistics-infrastructure",
+        "name": "Travel, Logistics & Infrastructure",
+        "short_name": "Travel & Logistics",
+        "sector_group": "infrastructure",
+        "icon_key": "logistics",
+        "image": "sitio/industries/industry_travel_logistics_infrastructure.png",
+        "description": (
+            "Helping clients in urban transit, passenger rail, environmental logistics, and security services "
+            "drive innovation, optimize fleets, and reduce operational costs."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Urban Subway & Rail Transit Operator",
+                "role": "Business Transformation Consultant",
+                "objectives": (
+                    "Identify organizational cost-cutting opportunities, modernize BI reporting and digital payment "
+                    "ecosystems, and optimize fleet/cash logistics under a 12-year concession renewal."
+                ),
+                "achievements": [
+                    "Built multi-million USD savings business cases via cash-logistics re-engineering (analyzing massive smart-card payment datasets), LED lighting, and regenerative braking initiatives.",
+                    "Led BI modernization (migrating from legacy BI to **AWS S3 / Athena & Tableau**) and digital/contactless payment strategy (NFC, credit/debit) serving **+330M annual passengers** and **+51M recharge transactions**.",
+                    "Supported **IBM Maximo (EAM)** implementation and C-suite workforce analytics.",
+                ],
+                "tags": ["Business Transformation", "AWS Athena", "Tableau", "IBM Maximo", "Digital Payments"],
+            },
+            {
+                "client_profile": "National Passenger Railway Operator",
+                "role": "Digital & Operations Strategy Consultant",
+                "objectives": (
+                    "Conduct operational gap analysis and deploy a customized Enterprise Asset Management (EAM) "
+                    "maintenance module for newly acquired electric rail fleets prior to full ERP rollout."
+                ),
+                "achievements": [
+                    "Led process assessment, functional analysis, and pilot rollout of the **EAM maintenance module**, enabling crew control, task planning, parts tracking, inspections, and maintenance sign-off workflows.",
+                ],
+                "tags": ["EAM", "Functional Analysis", "Fleet Maintenance", "Pre-SAP Rollout"],
+            },
+            {
+                "client_profile": "Urban Waste Management & Environmental Services Group",
+                "role": "Business Transformation Consultant",
+                "objectives": (
+                    "Cut operational costs and modernize maintenance, procurement, and logistics across waste "
+                    "treatment and recycling complexes."
+                ),
+                "achievements": [
+                    "Implemented procurement/logistics data analytics, **GPS & RFID** tracking for fleet routing and fuel control, and biometric fingerprint staff access control for the first time at the main treatment complex.",
+                ],
+                "tags": ["GPS & RFID", "Fleet Control", "Logistics Analytics", "ERP"],
+            },
+            {
+                "client_profile": "Global Private Security & Cash-in-Transit Services Leader",
+                "role": "Supply Chain, Sourcing & Procurement Consultant",
+                "objectives": (
+                    "Standardize procurement processes, supplier homologation, and spend visibility for the "
+                    "purchasing department."
+                ),
+                "achievements": [
+                    "Designed **Procurement KPI dashboards** (SAP BusinessObjects, Xcelsius, Oracle EBS) with data deduplication and spend classification to manage supplier risk and budget compliance.",
+                ],
+                "tags": ["Procurement KPIs", "Oracle EBS", "SAP BO", "Spend Analytics"],
+            },
+        ],
+    },
+    {
+        "slug": "financial-services",
+        "name": "Financial Services",
+        "short_name": "Financial Services",
+        "sector_group": "finance_tech",
+        "icon_key": "finance",
+        "image": "sitio/industries/industry_financial_services.png",
+        "description": (
+            "Helping banking and financial services institutions modernize IT operating models, optimize vendor "
+            "portfolios, and scale enterprise agility."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Leading International Banking Group",
+                "role": "Agile Transformation & Portfolio Governance Consultant",
+                "objectives": (
+                    "Assess Agile maturity across 7 technology verticals supporting core banking business lines, "
+                    "standardize Jira/Confluence tooling, and implement quarterly/annual OKRs and QBRs."
+                ),
+                "achievements": [
+                    "Scaled Agile governance across **28+ portfolio projects**, **100+ squads**, and **7 technology verticals** (Investments, Loans, Payments, Omnichannel, etc.) with **50+ Agile Coaches and Scrum Masters**.",
+                    "Eliminated business–IT silos through standardized **Jira Epics**, Consultation Funnels, and **OKR / QBR** cadences.",
+                ],
+                "tags": ["Enterprise Agile", "OKRs & QBR", "Jira & Confluence", "Tribes & COEs"],
+            },
+            {
+                "client_profile": "Major Retail & Commercial Bank",
+                "role": "Business & Digital Transformation Consultant",
+                "objectives": (
+                    "Conduct As-Is IT assessment, define To-Be IT Operating Model, optimize vendor/staffing costs, "
+                    "and transition from traditional PMO to Agile/Scrum during CIO leadership transition."
+                ),
+                "achievements": [
+                    "Delivered multi-million USD savings business cases via IT vendor portfolio consolidation and staffing skill-matrix optimization.",
+                    "Managed a **USD 9M** PMO software/vendor implementation and pioneered **Agile & Scrum** adoption in the local banking sector (2014–2015).",
+                ],
+                "tags": ["IT Operating Model", "Change Management", "PMO to Agile", "Vendor Consolidation"],
+            },
+        ],
+    },
+    {
+        "slug": "oil-gas",
+        "name": "Oil & Gas",
+        "short_name": "Oil & Gas",
+        "sector_group": "industrial",
+        "icon_key": "oilgas",
+        "image": "sitio/industries/industry_oil_gas.png",
+        "description": (
+            "Helping energy leaders develop supply chain strategies to manage risk, optimize capital-intensive "
+            "operations, and build lasting capabilities."
+        ),
+        "engagements": [
+            {
+                "client_profile": "Leading Upstream Oil & Gas Producer (Unconventional Shale Gas)",
+                "role": "Supply Chain, Sourcing & Procurement Consultant",
+                "objectives": (
+                    "Assess current-state logistics, supplier ecosystem, production facilities, and distribution "
+                    "network for a **USD 2.3B, 150+ shale gas well** master plan."
+                ),
+                "achievements": [
+                    "Spent **45+ days on-site** across early pilot well pads in unconventional shale operations.",
+                    "Interviewed key drilling, equipment, transportation, and sand suppliers to identify **P&L cost-reduction opportunities** and supply chain risks.",
+                    "Presented actionable recommendations directly to **C-level executives** (CPO, VPs, CFOs).",
+                ],
+                "tags": ["Supply Chain", "Shale Gas / Vaca Muerta", "C-Suite Advisory", "Cost Optimization"],
+                "image": "sitio/industries/shale-gas-vaca-muerta.jpg",
+                "image_caption": "On-site field operations — Unconventional shale gas well pad (Vaca Muerta)",
+            },
+        ],
+    },
+    {
+        "slug": "public-sector-govtech",
+        "name": "Public Sector & GovTech",
+        "short_name": "Public & GovTech",
+        "sector_group": "public",
+        "icon_key": "govtech",
+        "image": "sitio/industries/industry_public_sector_govtech.png",
+        "description": (
+            "Working with public sector and justice organizations to improve citizen services and institutional "
+            "transparency through large-scale digital transformation."
+        ),
+        "engagements": [
+            {
+                "client_profile": "City Judiciary & Judicial Council (LegalTech)",
+                "role": "Process, Product & UX Analyst / Implementation Consultant",
+                "objectives": (
+                    "Accelerate digital transformation across 70+ courts and 1,500+ internal users (+7,000 external "
+                    "attorneys), migrating legacy systems to modern web architecture and introducing AI automation."
+                ),
+                "achievements": [
+                    "Achieved **100% digitalization** (zero paper, **$0 physical file logistics cost**), processing **120K–180K digital cases/year** and **20M–21M digitized pages**.",
+                    "Reduced decree dispatch times by **20%** and gained **24 hours per filing** via virtual desks.",
+                    "Deployed **Elasticsearch/Kibana KPI dashboards**, mobile cloud signatures, Change Management networks, and an **AI engine automating 80K+ tax enforcement cases/year**.",
+                ],
+                "tags": ["LegalTech", "BPMN", "AngularJS", "ELK / Kibana", "AI Automation", "UX (HEART)"],
+            },
+            {
+                "client_profile": "National Housing & Urban Development Agency",
+                "role": "Product Owner & Project Leader (PMO)",
+                "objectives": (
+                    "Build a 4-year digital roadmap and centralized national CRM/database (**+2M citizens**, "
+                    "**+500K housing solutions**) across 24 jurisdictions and 1,000+ municipalities under a **USD 1B** program."
+                ),
+                "achievements": [
+                    "Led Agile delivery (Jira, Kanban, 2-week sprints) integrating national government APIs/web services, **Power BI / Tableau** executive dashboards, and electronic document management (TAD/GDE).",
+                    "Trained **100+ public employees** nationwide and standardized vendor RFIs/RFPs.",
+                ],
+                "tags": ["GovTech", "Product Owner", "Agile / Kanban", "Power BI", "Tableau", "SQL"],
+            },
+            {
+                "client_profile": "Metropolitan Police & Security Ministry",
+                "role": "Operations & Digital Platform Administrator",
+                "objectives": (
+                    "Optimize territorial deployment and fleet maintenance across **43 police stations** and "
+                    "**912 patrol vehicles** (~USD 20M annual maintenance/fuel budget)."
+                ),
+                "achievements": [
+                    "Administered GIS geopositioning platform for force deployment and rolled out web/mobile inspection checklists, preventive maintenance, and vehicle accountability.",
+                ],
+                "tags": ["GIS / Qgis", "Fleet Management", "Operations", "Public Safety"],
+            },
+        ],
+    },
+    {
+        "slug": "telecom-tech-innovation",
+        "name": "Telecom, Tech & Innovation",
+        "short_name": "Telecom & Tech",
+        "sector_group": "finance_tech",
+        "icon_key": "telecom",
+        "image": "sitio/industries/industry_telecom_tech_innovation.png",
+        "description": (
+            "Helping telecommunications, technology, and scientific institutions create long-term value through "
+            "custom digital platforms and capability-building."
+        ),
+        "engagements": [
+            {
+                "client_profile": "National Telecommunications & Satellite Infrastructure Operator",
+                "role": "Business Analyst, Product Manager & Project Manager",
+                "objectives": (
+                    "Design and deploy a custom Business Process Management (BPM) platform to plan, roll out, and "
+                    "monitor **850–1,540+ free public Wi-Fi access points** across 23 provinces."
+                ),
+                "achievements": [
+                    "Built a custom Agile BPM solution (**React, Node.js, Ionic, MongoDB**) integrated via REST APIs with legacy ERP, **IBM Maximo**, and **Cisco Meraki** network monitoring.",
+                    "Coordinated multi-vendor terrestrial and satellite links nationwide.",
+                ],
+                "tags": ["BPM", "React / Node.js", "MongoDB", "REST APIs", "Cisco Meraki"],
+            },
+            {
+                "client_profile": "National Science & Technology Innovation Ecosystem",
+                "role": "Digital Transformation & Innovation Consultant",
+                "objectives": (
+                    "Bridge the gap between academic research and private-sector productive application through "
+                    "digital linkage platforms and virtual service channels."
+                ),
+                "achievements": [
+                    "Contributed to digital platforms connecting the scientific ecosystem with private enterprises and supported the rollout of **AI-assisted virtual attention channels** for the scientific community.",
+                ],
+                "tags": ["Innovation Ecosystem", "Digital Platforms", "AI Virtual Channels"],
+            },
+        ],
+    },
+]
+
 
 class Command(BaseCommand):
     help = "Load personal profile data (idempotent)."
 
     def handle(self, *args, **opts):
-        for m in (Experience, Education, Course, Skill, Link):
+        for m in (Engagement, Industry, Experience, Education, Course, Skill, Link):
             m.objects.all().delete()
         Profile.objects.all().delete()
         Profile.objects.create(
@@ -154,6 +481,29 @@ class Command(BaseCommand):
             summary=SUMMARY, location="Buenos Aires, Argentina")
         for i, (r, p, d, lg) in enumerate(EXPERIENCE):
             Experience.objects.create(role=r, period=p, description=d, logo=lg, order=i)
+        for i, ind_data in enumerate(INDUSTRIES_PAYLOAD):
+            ind = Industry.objects.create(
+                slug=ind_data["slug"],
+                name=ind_data["name"],
+                short_name=ind_data["short_name"],
+                sector_group=ind_data["sector_group"],
+                description=ind_data["description"],
+                image=ind_data["image"],
+                icon_key=ind_data["icon_key"],
+                order=i,
+            )
+            for j, eng in enumerate(ind_data["engagements"]):
+                Engagement.objects.create(
+                    industry=ind,
+                    client_profile=eng["client_profile"],
+                    role=eng["role"],
+                    objectives=eng["objectives"],
+                    achievements=eng["achievements"],
+                    tags=eng["tags"],
+                    image=eng.get("image", ""),
+                    image_caption=eng.get("image_caption", ""),
+                    order=j,
+                )
         for i, (deg, inst, per, d, u, ul, lg) in enumerate(EDUCATION):
             Education.objects.create(degree=deg + ("" if not d else f" - {d}"), institution=inst, period=per, url=u, url_label=ul, logo=lg, order=i)
         for i, (t, pr, y, u) in enumerate(COURSES):

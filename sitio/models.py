@@ -85,6 +85,43 @@ class Project(models.Model):
         return self.title
 
 
+class Industry(models.Model):
+    slug = models.SlugField(max_length=80, unique=True)
+    name = models.CharField(max_length=120)
+    short_name = models.CharField(max_length=60, blank=True)
+    sector_group = models.CharField(max_length=40, default="industrial")
+    description = models.TextField()
+    image = models.CharField(max_length=200, help_text="Static path, e.g. sitio/industries/industry_oil_gas.png")
+    icon_key = models.CharField(max_length=40, default="automotive")
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+        verbose_name_plural = "Industries"
+
+    def __str__(self):
+        return self.name
+
+
+class Engagement(models.Model):
+    """Strictly anonymized client engagement within an industry."""
+    industry = models.ForeignKey(Industry, related_name="engagements", on_delete=models.CASCADE)
+    client_profile = models.CharField(max_length=200, help_text="Anonymized client descriptor only (never company names)")
+    role = models.CharField(max_length=200)
+    objectives = models.TextField()
+    achievements = models.JSONField(default=list)
+    tags = models.JSONField(default=list)
+    image = models.CharField(max_length=200, blank=True, help_text="Optional field/project photo static path")
+    image_caption = models.CharField(max_length=200, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["industry__order", "order"]
+
+    def __str__(self):
+        return f"{self.industry.name} — {self.client_profile}"
+
+
 class Link(models.Model):
     SECTION_CHOICES = [
         ("connect", "Connect"),

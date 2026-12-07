@@ -4,6 +4,7 @@
 - Django 6 + SQLite. Project package: `config`. Main app: `sitio`.
 - Single-page site rendered from `sitio/templates/sitio/inicio.html`; data comes from models in `sitio/models.py`.
 - Profile data source of truth: `sitio/management/commands/seed.py` (`python manage.py seed` replaces profile data and is executed during GitHub Pages CI builds).
+- Industry portfolio (`Industry` & `Engagement` models in `sitio/models.py`): 8 McKinsey-style industries and 16 strictly anonymized client engagements rendered in `#projects-clients` (`03 // Industry Impact`) with editorial 16:9 PNG imagery in `sitio/static/sitio/industries/` and an interactive case-study drawer.
 - External links (`Link` model, filtered by `section`):
   - `skills`: GitHub (`tech-github.svg`) and YouTube (`tech-youtube.svg`) in the `#skills` sticky rail.
   - `connect`: LinkedIn (`tech-linkedin.svg`) and PMI (`tech-pmi.svg`) in the `#contact` section.

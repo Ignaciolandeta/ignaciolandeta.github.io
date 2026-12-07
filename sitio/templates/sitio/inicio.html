@@ -1,12 +1,16 @@
-{% load static %}<!doctype html>
+{% load static %}
+<!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if profile %}{{ profile.name }} — {{ profile.headline }}{% else %}Personal site{% endif %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg: #04060c;
@@ -25,8 +29,15 @@
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -36,7 +47,11 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     /* Fullscreen interactive WebGL stage + subtle architectural grid & grain */
     #webgl-stage {
@@ -48,6 +63,7 @@
       pointer-events: none;
       display: block;
     }
+
     .hud-grid {
       position: fixed;
       inset: 0;
@@ -60,6 +76,7 @@
       mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
     }
+
     .grain {
       position: fixed;
       inset: 0;
@@ -69,7 +86,12 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    main, header, footer { position: relative; z-index: 5; }
+    main,
+    header,
+    footer {
+      position: relative;
+      z-index: 5;
+    }
 
     /* Scroll progress laser bar */
     .scroll-laser {
@@ -97,6 +119,7 @@
       background: rgba(4, 6, 12, 0.68);
       border-bottom: 1px solid var(--line);
     }
+
     .bar {
       max-width: 1220px;
       margin: auto;
@@ -107,6 +130,7 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -116,6 +140,7 @@
       letter-spacing: -0.02em;
       font-size: 0.98rem;
     }
+
     .beacon {
       width: 8px;
       height: 8px;
@@ -124,6 +149,7 @@
       box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--blue);
       animation: pulse 2.6s ease-in-out infinite;
     }
+
     .brand-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -134,16 +160,28 @@
       border-radius: 4px;
       background: rgba(255, 255, 255, 0.02);
     }
+
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.82);
+      }
     }
+
     nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.25rem;
     }
+
     nav a {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -155,8 +193,14 @@
       border: 1px solid transparent;
       transition: all 0.25s var(--ease-out);
     }
-    nav a span { color: rgba(0, 229, 255, 0.6); margin-right: 0.28rem; }
-    nav a:hover, nav a.active {
+
+    nav a span {
+      color: rgba(0, 229, 255, 0.6);
+      margin-right: 0.28rem;
+    }
+
+    nav a:hover,
+    nav a.active {
       color: var(--text);
       border-color: var(--line);
       background: rgba(0, 229, 255, 0.06);
@@ -173,10 +217,12 @@
       padding: 8.5rem 1.5rem 3.5rem;
       position: relative;
     }
+
     .hero-inner {
       max-width: 940px;
       width: 100%;
     }
+
     .avatar-orbit {
       position: relative;
       width: 168px;
@@ -186,6 +232,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .orbit-ring {
       position: absolute;
       inset: -10px;
@@ -194,7 +241,13 @@
       animation: spinSlow 28s linear infinite;
       pointer-events: none;
     }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    @keyframes spinSlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     .avatar {
       width: 148px;
       height: 148px;
@@ -206,6 +259,7 @@
         0 0 0 8px rgba(0, 229, 255, 0.06),
         0 0 55px rgba(59, 108, 255, 0.42);
     }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -221,6 +275,7 @@
       background: linear-gradient(90deg, rgba(0, 229, 255, 0.09), rgba(124, 92, 255, 0.09));
       box-shadow: 0 0 28px rgba(0, 229, 255, 0.12);
     }
+
     h1 {
       font-family: var(--font-display);
       font-size: clamp(2.8rem, 7.6vw, 5.9rem);
@@ -234,18 +289,21 @@
       color: transparent;
       -webkit-text-fill-color: transparent;
     }
+
     .hero-lead {
       color: var(--muted);
       font-size: clamp(1.05rem, 2vw, 1.22rem);
       max-width: 650px;
       margin: 0 auto 2.2rem;
     }
+
     .btns {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 0.85rem;
     }
+
     .btn-mag {
       position: relative;
       display: inline-flex;
@@ -260,26 +318,31 @@
       transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s, background 0.28s;
       will-change: transform;
     }
+
     .btn-primary {
       background: linear-gradient(135deg, rgba(0, 229, 255, 0.92), rgba(59, 108, 255, 0.95));
       color: #030611;
       font-weight: 600;
       box-shadow: 0 0 32px rgba(0, 229, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
+
     .btn-primary:hover {
       box-shadow: 0 0 46px rgba(0, 229, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
+
     .btn-ghost {
       border: 1px solid var(--line);
       background: rgba(12, 18, 36, 0.62);
       backdrop-filter: blur(10px);
       color: var(--text);
     }
+
     .btn-ghost:hover {
       border-color: var(--line-strong);
       background: rgba(0, 229, 255, 0.08);
       box-shadow: 0 0 26px rgba(0, 229, 255, 0.16);
     }
+
     .btn-ico {
       width: 17px;
       height: 17px;
@@ -309,7 +372,11 @@
       color: var(--muted);
       text-transform: uppercase;
     }
-    .telemetry strong { color: var(--cyan); font-weight: 500; }
+
+    .telemetry strong {
+      color: var(--cyan);
+      font-weight: 500;
+    }
 
     /* Case-study 12-column section architecture */
     section.sec {
@@ -318,16 +385,19 @@
       padding: 6.5rem 1.6rem;
       border-top: 1px solid rgba(130, 165, 255, 0.08);
     }
+
     .sec-layout {
       display: grid;
       grid-template-columns: 310px 1fr;
       gap: 2.8rem;
       align-items: start;
     }
+
     .sec-rail {
       position: sticky;
       top: 5.8rem;
     }
+
     .sec-index {
       display: inline-flex;
       align-items: center;
@@ -339,6 +409,7 @@
       color: var(--cyan);
       margin-bottom: 0.9rem;
     }
+
     .sec-index::before {
       content: "";
       width: 18px;
@@ -346,12 +417,14 @@
       background: var(--cyan);
       box-shadow: 0 0 8px var(--cyan);
     }
+
     .sec-head {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       margin-bottom: 0.85rem;
     }
+
     .sec-ico {
       width: 40px;
       height: 40px;
@@ -365,7 +438,12 @@
       flex-shrink: 0;
       box-shadow: 0 0 24px rgba(0, 229, 255, 0.15);
     }
-    .sec-ico svg { width: 19px; height: 19px; }
+
+    .sec-ico svg {
+      width: 19px;
+      height: 19px;
+    }
+
     h2 {
       font-family: var(--font-display);
       font-size: clamp(1.85rem, 3.3vw, 2.75rem);
@@ -379,32 +457,42 @@
       color: transparent;
       -webkit-text-fill-color: transparent;
     }
+
     .rail-note {
       color: var(--muted);
       font-size: 0.93rem;
       margin: 0.75rem 0 0;
     }
+
     .rail-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
       margin-top: 1.35rem;
     }
+
     .rail-links .btn-mag {
       padding: 0.58rem 1.1rem;
       font-size: 0.86rem;
     }
 
     /* Pointer-reactive spotlight cards */
-    .stack { display: flex; flex-direction: column; gap: 1rem; }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1rem;
     }
+
     .grid.sm {
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
     }
+
     .card {
       --mx: 50%;
       --my: 50%;
@@ -418,6 +506,7 @@
       overflow: hidden;
       transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
     }
+
     .card::before {
       content: "";
       position: absolute;
@@ -427,12 +516,16 @@
       transition: opacity 0.35s;
       pointer-events: none;
     }
+
     .card:hover {
       border-color: rgba(0, 229, 255, 0.42);
       transform: translateY(-4px);
       box-shadow: 0 16px 40px -16px rgba(0, 8, 28, 0.85), 0 0 28px rgba(0, 229, 255, 0.1);
     }
-    .card:hover::before { opacity: 1; }
+
+    .card:hover::before {
+      opacity: 1;
+    }
 
     .card-row {
       display: flex;
@@ -441,12 +534,21 @@
       position: relative;
       z-index: 1;
     }
+
     .card-row.center {
       align-items: center;
       margin-bottom: 1rem;
     }
-    .card-row.center h3 { margin: 0; }
-    .card-body { min-width: 0; flex: 1; }
+
+    .card-row.center h3 {
+      margin: 0;
+    }
+
+    .card-body {
+      min-width: 0;
+      flex: 1;
+    }
+
     .card-logo {
       width: 48px;
       height: 48px;
@@ -457,6 +559,7 @@
       flex-shrink: 0;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
+
     .card-meta {
       display: inline-flex;
       align-items: center;
@@ -467,6 +570,7 @@
       color: var(--cyan);
       margin-bottom: 0.35rem;
     }
+
     .card h3 {
       font-family: var(--font-display);
       margin: 0 0 0.42rem;
@@ -475,16 +579,31 @@
       line-height: 1.32;
       letter-spacing: -0.015em;
     }
+
     .card p {
       margin: 0 0 0.4rem;
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .grid.sm .card { padding: 1.2rem; }
-    .grid.sm .card-row { gap: 0.85rem; }
-    .grid.sm .card-logo { width: 40px; height: 40px; border-radius: 9px; }
-    .grid.sm h3 { font-size: 0.95rem; line-height: 1.35; }
+    .grid.sm .card {
+      padding: 1.2rem;
+    }
+
+    .grid.sm .card-row {
+      gap: 0.85rem;
+    }
+
+    .grid.sm .card-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+    }
+
+    .grid.sm h3 {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
 
     /* Alma Mater pills in About */
     .alma-strip {
@@ -495,6 +614,7 @@
       padding-top: 1.15rem;
       border-top: 1px solid var(--line);
     }
+
     .alma-pill {
       display: inline-flex;
       align-items: center;
@@ -507,6 +627,7 @@
       font-size: 0.76rem;
       color: var(--text);
     }
+
     .alma-pill img {
       width: 22px;
       height: 22px;
@@ -523,6 +644,7 @@
       position: relative;
       z-index: 1;
     }
+
     .chip {
       display: inline-flex;
       align-items: center;
@@ -535,12 +657,14 @@
       color: #c5d1ec;
       transition: all 0.22s var(--ease-out);
     }
+
     .chip:hover {
       color: #fff;
       border-color: var(--line-strong);
       background: rgba(0, 229, 255, 0.09);
       transform: translateY(-1px);
     }
+
     .chip img {
       width: 14px;
       height: 14px;
@@ -564,6 +688,7 @@
       color: var(--cyan);
       transition: all 0.22s var(--ease-out);
     }
+
     .cred:hover {
       background: rgba(0, 229, 255, 0.16);
       border-color: var(--cyan);
@@ -583,11 +708,13 @@
       border: 1px solid var(--line);
       background: rgba(8, 13, 26, 0.65);
     }
+
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
     }
+
     .ftab {
       background: transparent;
       color: var(--muted);
@@ -600,12 +727,17 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .ftab:hover { color: var(--text); }
+
+    .ftab:hover {
+      color: var(--text);
+    }
+
     .ftab.active {
       color: var(--cyan);
       border-color: rgba(0, 229, 255, 0.35);
       background: rgba(0, 229, 255, 0.09);
     }
+
     .filter-input {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--line);
@@ -618,13 +750,608 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .filter-input:focus { border-color: var(--cyan); }
+
+    .filter-input:focus {
+      border-color: var(--cyan);
+    }
+
+    /* Projects & Clients — McKinsey Industries Grid + Case-Study Drawer */
+    .ind-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .ind-header-main {
+      max-width: 760px;
+    }
+
+    .ind-subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      margin: 0.85rem 0 0;
+    }
+
+    .ind-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ind-metric-pill {
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(8, 13, 26, 0.65);
+    }
+
+    .ind-metric-pill strong {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .ind-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .ind-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .ind-card:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .ind-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #070b16;
+      border-bottom: 1px solid rgba(130, 165, 255, 0.1);
+    }
+
+    .ind-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-out), filter 0.65s var(--ease-out);
+      filter: brightness(0.88) contrast(1.06);
+    }
+
+    .ind-card:hover .ind-media img {
+      transform: scale(1.06);
+      filter: brightness(1.02) contrast(1.08);
+    }
+
+    .ind-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 6, 12, 0.18) 0%, rgba(4, 6, 12, 0.45) 54%, rgba(11, 16, 31, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .ind-media-top {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.95rem;
+      right: 0.95rem;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .ind-badge-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d7e4ff;
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+      background: rgba(4, 8, 18, 0.72);
+      border: 1px solid rgba(130, 165, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .ind-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 12, 26, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      color: var(--cyan);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+      transition: transform 0.3s var(--ease-out), border-color 0.3s, box-shadow 0.3s;
+      flex-shrink: 0;
+    }
+
+    .ind-ico svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ind-card:hover .ind-ico {
+      transform: scale(1.06);
+      border-color: var(--cyan);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.35);
+    }
+
+    .ind-body {
+      padding: 1.35rem 1.45rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ind-body h3 {
+      font-size: 1.18rem;
+      margin: 0 0 0.5rem;
+      color: #fff;
+    }
+
+    .ind-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      margin: 0 0 1.25rem;
+      flex: 1;
+    }
+
+    .ind-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(130, 165, 255, 0.11);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.05em;
+    }
+
+    .ind-count {
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .ind-cta {
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-weight: 500;
+    }
+
+    .ind-cta .arr {
+      display: inline-block;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .ind-card:hover .ind-cta .arr {
+      transform: translateX(4px);
+    }
+
+    /* Interactive Case-Study Modal / Drawer */
+    .ind-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(3, 5, 12, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out), visibility 0.28s;
+    }
+
+    .ind-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .ind-dialog {
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(8, 12, 24, 0.96);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(0, 229, 255, 0.12);
+      overflow: hidden;
+      transform: translateY(18px) scale(0.985);
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .ind-modal.open .ind-dialog {
+      transform: none;
+    }
+
+    .ind-dialog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1.15rem;
+      background: rgba(4, 7, 15, 0.92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .drawer-tabs::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .drawer-tabs::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.25);
+      border-radius: 4px;
+    }
+
+    .dtab {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 0.34rem 0.68rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dtab:hover {
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .dtab.active {
+      color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.42);
+      background: rgba(0, 229, 255, 0.11);
+    }
+
+    .ind-close {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.38rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .ind-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .ind-dialog-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+    }
+
+    .drawer-panel {
+      display: none;
+    }
+
+    .drawer-panel.active {
+      display: block;
+    }
+
+    .drawer-hero {
+      position: relative;
+      padding: 2.3rem 2rem 1.85rem;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .drawer-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: contrast(1.08);
+      pointer-events: none;
+    }
+
+    .drawer-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 10, 22, 0.94) 0%, rgba(6, 10, 22, 0.78) 55%, rgba(6, 10, 22, 0.88) 100%),
+        linear-gradient(180deg, rgba(6, 10, 22, 0.2) 0%, rgba(8, 12, 24, 0.98) 100%);
+      pointer-events: none;
+    }
+
+    .drawer-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .drawer-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .drawer-hero h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .drawer-hero p {
+      margin: 0;
+      color: #b7c4e1;
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .eng-list {
+      padding: 1.6rem 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .eng-card {
+      background: rgba(13, 19, 37, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem;
+    }
+
+    .eng-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(130, 165, 255, 0.11);
+    }
+
+    .eng-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .eng-client {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .eng-role-box {
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      background: rgba(0, 229, 255, 0.06);
+      font-size: 0.83rem;
+      color: #dbe7ff;
+      max-width: 100%;
+    }
+
+    .eng-role-box em {
+      color: var(--muted);
+      font-style: normal;
+      font-size: 0.78rem;
+      display: block;
+    }
+
+    .eng-block-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.4rem;
+    }
+
+    .eng-obj {
+      color: #ced8f0;
+      font-size: 0.93rem;
+      line-height: 1.62;
+      margin: 0 0 1.1rem;
+    }
+
+    .eng-obj strong,
+    .eng-bullets strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .eng-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .eng-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.6;
+    }
+
+    .eng-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .eng-split {
+      display: grid;
+      grid-template-columns: 1fr 248px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .eng-figure {
+      margin: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: rgba(6, 10, 22, 0.86);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.1);
+    }
+
+    .eng-photo-wrap {
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #050914;
+    }
+
+    .eng-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.045);
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .eng-figure:hover .eng-photo-wrap img {
+      transform: scale(1.085);
+    }
+
+    .eng-caption {
+      padding: 0.65rem 0.82rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .eng-cap-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .drawer-nav-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 2rem;
+      border-top: 1px solid var(--line);
+      background: rgba(4, 7, 15, 0.88);
+    }
+
+    .drawer-step-btn {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .drawer-step-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+    }
 
     /* Finale Contact CTA */
     .cta {
       text-align: center;
       padding: 7rem 1.6rem;
     }
+
     .cta-box {
       max-width: 860px;
       margin: auto;
@@ -635,7 +1362,11 @@
       backdrop-filter: blur(16px);
       box-shadow: 0 20px 70px -20px rgba(0, 229, 255, 0.18);
     }
-    .cta .sec-head { justify-content: center; margin-bottom: 1rem; }
+
+    .cta .sec-head {
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
 
     footer {
       max-width: 1220px;
@@ -658,421 +1389,903 @@
       transform: translateY(28px) scale(0.985);
       transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
     }
+
     .reveal.show {
       opacity: 1;
       transform: none;
     }
-    .d1 { transition-delay: 0.1s; }
-    .d2 { transition-delay: 0.2s; }
-    .d3 { transition-delay: 0.3s; }
+
+    .d1 {
+      transition-delay: 0.1s;
+    }
+
+    .d2 {
+      transition-delay: 0.2s;
+    }
+
+    .d3 {
+      transition-delay: 0.3s;
+    }
+
+    @media (max-width: 980px) {
+      .ind-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
     @media (max-width: 920px) {
-      .sec-layout { grid-template-columns: 1fr; gap: 1.6rem; }
-      .sec-rail { position: static; }
-      nav a { font-size: 0.69rem; padding: 0.3rem 0.5rem; }
+      .sec-layout {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+
+      .sec-rail {
+        position: static;
+      }
+
+      nav a {
+        font-size: 0.69rem;
+        padding: 0.3rem 0.5rem;
+      }
     }
+
+    @media (max-width: 720px) {
+      .eng-split {
+        grid-template-columns: 1fr;
+      }
+
+      .eng-figure {
+        max-width: 340px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ind-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ind-modal {
+        padding: 0.5rem;
+      }
+
+      .ind-dialog {
+        max-height: 94vh;
+        border-radius: 14px;
+      }
+
+      .drawer-hero,
+      .eng-list {
+        padding: 1.25rem 1.15rem;
+      }
+
+      .eng-card {
+        padding: 1.15rem;
+      }
+
+      .drawer-nav-foot {
+        padding: 0.75rem 1.15rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .orbit-ring, .beacon { animation: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .orbit-ring,
+      .beacon {
+        animation: none;
+      }
     }
   </style>
 </head>
+
 <body>
-<div class="scroll-laser" id="scroll-laser"></div>
-<canvas id="webgl-stage" aria-hidden="true"></canvas>
-<div class="hud-grid" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+  <div class="scroll-laser" id="scroll-laser"></div>
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+  <div class="hud-grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-{% if profile %}
-<header>
-  <div class="bar">
-    <a class="brand" href="#">
-      <span class="beacon" aria-hidden="true"></span>
-      <span>{{ profile.name }}</span>
-      <span class="brand-tag">SYS // PORTFOLIO</span>
-    </a>
-    <nav id="top-nav">
-      <a href="#about"><span>01</span>About</a>
-      <a href="#experience"><span>02</span>Experience</a>
-      <a href="#skills"><span>03</span>Skills</a>
-      <a href="#education"><span>04</span>Education</a>
-      <a href="#certifications"><span>05</span>Credentials</a>
-      {% if projects %}<a href="#projects"><span>06</span>Projects</a>{% endif %}
-      <a href="#contact"><span>//</span>Connect</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="avatar-orbit reveal">
-        <svg class="orbit-ring" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="94" stroke="rgba(0,229,255,0.28)" stroke-width="1" stroke-dasharray="6 8"/>
-          <circle cx="100" cy="100" r="86" stroke="rgba(124,92,255,0.22)" stroke-width="1" stroke-dasharray="28 14"/>
-          <circle cx="100" cy="6" r="3" fill="#00e5ff"/>
-          <circle cx="194" cy="100" r="2.5" fill="#7c5cff"/>
-        </svg>
-        <img class="avatar" src="{% static 'sitio/profile.jpg' %}" alt="{{ profile.name }}">
-      </div>
-      <span class="eyebrow reveal">{{ profile.headline }}</span>
-      <h1 class="reveal d1">{{ profile.name }}</h1>
-      <p class="hero-lead reveal d2">{{ profile.summary|truncatechars:195 }}</p>
-      <div class="btns reveal d3">
-        <a class="btn-mag btn-primary" href="#contact">Get in touch ↗</a>
-        <a class="btn-mag btn-ghost" href="#experience">Explore experience ↓</a>
-      </div>
+  {% if profile %}
+  <header>
+    <div class="bar">
+      <a class="brand" href="#">
+        <span class="beacon" aria-hidden="true"></span>
+        <span>{{ profile.name }}</span>
+        <span class="brand-tag">SYS // PORTFOLIO</span>
+      </a>
+      <nav id="top-nav">
+        <a href="#about"><span>01</span>About</a>
+        <a href="#experience"><span>02</span>Experience</a>
+        {% if industries %}<a href="#projects-clients"><span>03</span>Projects &amp; Clients</a>{% endif %}
+        <a href="#skills"><span>04</span>Skills</a>
+        <a href="#education"><span>05</span>Education</a>
+        <a href="#certifications"><span>06</span>Credentials</a>
+        {% if projects %}<a href="#projects"><span>07</span>Builds</a>{% endif %}
+        <a href="#contact"><span>//</span>Connect</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="telemetry reveal d3">
-      <span>LOC // <strong>{{ profile.location|default:"Buenos Aires, Argentina" }}</strong></span>
-      <span>TRACK // <strong>15+ YRS CONSULTING &amp; ENGINEERING</strong></span>
-      <span>CREDENTIALS // <strong>{{ courses|length }} VERIFIED</strong></span>
-      <span>MODE // <strong>INTERACTIVE WEBGL</strong></span>
-    </div>
-  </section>
-
-  <section class="sec" id="about" data-theme="0">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">01 // Profile Architecture</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg></span>
-          <h2>About</h2>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="avatar-orbit reveal">
+          <svg class="orbit-ring" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="94" stroke="rgba(0,229,255,0.28)" stroke-width="1" stroke-dasharray="6 8" />
+            <circle cx="100" cy="100" r="86" stroke="rgba(124,92,255,0.22)" stroke-width="1" stroke-dasharray="28 14" />
+            <circle cx="100" cy="6" r="3" fill="#00e5ff" />
+            <circle cx="194" cy="100" r="2.5" fill="#7c5cff" />
+          </svg>
+          <img class="avatar" src="{% static 'sitio/profile.jpg' %}" alt="{{ profile.name }}">
         </div>
-        <p class="rail-note">Bridging executive management consulting, industrial engineering rigor, and modern AI &amp; software delivery.</p>
+        <span class="eyebrow reveal">{{ profile.headline }}</span>
+        <h1 class="reveal d1">{{ profile.name }}</h1>
+        <p class="hero-lead reveal d2">{{ profile.summary|truncatechars:195 }}</p>
+        <div class="btns reveal d3">
+          <a class="btn-mag btn-primary" href="#contact">Get in touch ↗</a>
+          <a class="btn-mag btn-ghost" href="#experience">Explore experience ↓</a>
+        </div>
       </div>
-      <div class="card reveal d1">
-        <div class="card-row">
-          <img class="card-logo" src="{% static 'sitio/logos/about-profile.svg' %}" alt="{{ profile.name }}" loading="lazy">
-          <div class="card-body">
-            {% if profile.location %}<div class="card-meta">{{ profile.location }}</div>{% endif %}
-            <p style="color:var(--text);font-size:1.02rem;line-height:1.7">{{ profile.summary|linebreaksbr }}</p>
-            <div class="alma-strip">
-              <span class="alma-pill"><img src="{% static 'sitio/logos/fiuba.jpg' %}" alt="FIUBA" loading="lazy">UBA · Faculty of Engineering</span>
-              <span class="alma-pill"><img src="{% static 'sitio/logos/ajou.png' %}" alt="Ajou University" loading="lazy">Ajou University · South Korea</span>
-              <span class="alma-pill"><img src="{% static 'sitio/logos/utn-ba.jpg' %}" alt="UTN Buenos Aires" loading="lazy">UTN Buenos Aires</span>
-            </div>
+
+      <div class="telemetry reveal d3">
+        <span>LOC // <strong>{{ profile.location|default:"Buenos Aires, Argentina" }}</strong></span>
+        <span>TRACK // <strong>15+ YRS CONSULTING &amp; ENGINEERING</strong></span>
+        <span>CREDENTIALS // <strong>{{ courses|length }} VERIFIED</strong></span>
+        <span>MODE // <strong>INTERACTIVE WEBGL</strong></span>
+      </div>
+    </section>
+
+    <section class="sec" id="about" data-theme="0">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">01 // Profile Architecture</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6" />
+              </svg></span>
+            <h2>About</h2>
           </div>
+          <p class="rail-note">Bridging executive management consulting, industrial engineering rigor, and modern AI
+            &amp; software delivery.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  {% if experiences %}
-  <section class="sec" id="experience" data-theme="1">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">02 // Career Trajectory</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
-          <h2>Experience</h2>
-        </div>
-        <p class="rail-note">Leadership across consulting portfolios, process engineering, quality systems, and academic governance.</p>
-      </div>
-      <div class="stack">
-        {% for e in experiences %}
-        <div class="card reveal">
+        <div class="card reveal d1">
           <div class="card-row">
-            <img class="card-logo" src="{% static e.logo|default:'sitio/logos/role-consulting.svg' %}" alt="{{ e.role }}" loading="lazy">
+            <img class="card-logo" src="{% static 'sitio/logos/about-profile.svg' %}" alt="{{ profile.name }}"
+              loading="lazy">
             <div class="card-body">
-              <div class="card-meta">0{{ forloop.counter }} // {{ e.period }}</div>
-              <h3>{{ e.role }}</h3>
-              <p>{{ e.description|linebreaksbr }}</p>
+              {% if profile.location %}<div class="card-meta">{{ profile.location }}</div>{% endif %}
+              <p style="color:var(--text);font-size:1.02rem;line-height:1.7">{{ profile.summary|linebreaksbr }}</p>
+              <div class="alma-strip">
+                <span class="alma-pill"><img src="{% static 'sitio/logos/fiuba.jpg' %}" alt="FIUBA" loading="lazy">UBA ·
+                  Faculty of Engineering</span>
+                <span class="alma-pill"><img src="{% static 'sitio/logos/ajou.png' %}" alt="Ajou University"
+                    loading="lazy">Ajou University · South Korea</span>
+                <span class="alma-pill"><img src="{% static 'sitio/logos/utn-ba.jpg' %}" alt="UTN Buenos Aires"
+                    loading="lazy">UTN Buenos Aires</span>
+              </div>
             </div>
           </div>
         </div>
-        {% endfor %}
       </div>
-    </div>
-  </section>
-  {% endif %}
+    </section>
 
-  {% if skill_groups %}
-  <section class="sec" id="skills" data-theme="2">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">03 // Capabilities Matrix</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-          <h2>Skills</h2>
-        </div>
-        <p class="rail-note">Multidisciplinary stack spanning strategy, agile product delivery, data science, AI agents, and full-stack web engineering.</p>
-        {% if skill_links %}
-        <div class="rail-links">
-          {% for l in skill_links %}
-          <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
-            {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'github' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
-            <span>{{ l.label }} ↗</span>
-          </a>
-          {% endfor %}
-        </div>
-        {% endif %}
-      </div>
-      <div class="grid">
-        {% for g in skill_groups %}
-        <div class="card reveal">
-          <div class="card-row center">
-            <img class="card-logo" src="{% static g.logo %}" alt="{{ g.category }}" loading="lazy">
-            <h3>{{ g.category }}</h3>
+    {% if experiences %}
+    <section class="sec" id="experience" data-theme="1">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">02 // Career Trajectory</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg></span>
+            <h2>Experience</h2>
           </div>
-          <div class="chips">
-            {% for s in g.items %}
-            <span class="chip">{% if s.logo %}<img src="{% static s.logo %}" alt="" loading="lazy">{% endif %}{{ s.name }}</span>
-            {% endfor %}
-          </div>
+          <p class="rail-note">Leadership across consulting portfolios, process engineering, quality systems, and
+            academic governance.</p>
         </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  {% if education %}
-  <section class="sec" id="education" data-theme="3">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">04 // Academic Foundation</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></span>
-          <h2>Education</h2>
-        </div>
-        <p class="rail-note">University degrees and international scholarship postgraduate specialization across Argentina and South Korea.</p>
-      </div>
-      <div class="stack">
-        {% for e in education %}
-        <div class="card reveal">
-          <div class="card-row">
-            <img class="card-logo" src="{% static e.logo|default:'sitio/logos/fiuba.jpg' %}" alt="{{ e.institution }}" loading="lazy">
-            <div class="card-body">
-              <div class="card-meta">{{ e.institution }}{% if e.period %} · {{ e.period }}{% endif %}</div>
-              <h3>{{ e.degree }}</h3>
-              {% if e.url %}<a class="cred" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.url_label|default:"Show credential" }} ↗</a>{% endif %}
-            </div>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  {% if courses %}
-  <section class="sec" id="certifications" data-theme="4">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">05 // Verified Credentials</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-2.5L17 22l-1.5-8"/></svg></span>
-          <h2>Certifications</h2>
-        </div>
-        <p class="rail-note"><span id="cert-count">{{ courses|length }}</span> verified certifications across consulting, project management, data science, AI, and web engineering.</p>
-      </div>
-      <div>
-        <div class="filter-bar reveal">
-          <div class="filter-tabs" role="tablist" aria-label="Filter certifications">
-            <button class="ftab active" type="button" data-filter="all">ALL [{{ courses|length }}]</button>
-            <button class="ftab" type="button" data-filter="data">DATA &amp; AI</button>
-            <button class="ftab" type="button" data-filter="web">WEB &amp; CODE</button>
-            <button class="ftab" type="button" data-filter="agile">CONSULTING &amp; AGILE</button>
-            <button class="ftab" type="button" data-filter="lang">ENGLISH</button>
-          </div>
-          <input class="filter-input" id="cert-search" type="search" placeholder="Search issuer or topic..." aria-label="Search certifications">
-        </div>
-        <div class="grid sm" id="cert-grid">
-          {% for c in courses %}
-          <div class="card reveal cert-card" data-text="{{ c.title|lower }} {{ c.provider|lower }} {{ c.year|lower }}">
+        <div class="stack">
+          {% for e in experiences %}
+          <div class="card reveal">
             <div class="card-row">
-              {% if c.logo %}<img class="card-logo" src="{% static c.logo %}" alt="{{ c.provider }}" loading="lazy">{% endif %}
+              <img class="card-logo" src="{% static e.logo|default:'sitio/logos/role-consulting.svg' %}"
+                alt="{{ e.role }}" loading="lazy">
               <div class="card-body">
-                <h3>{{ c.title }}</h3>
-                <p>{{ c.provider }}{% if c.year %} · {{ c.year }}{% endif %}</p>
-                {% if c.url %}<a class="cred" href="{{ c.url }}" target="_blank" rel="noopener noreferrer">Show credential ↗</a>{% endif %}
+                <div class="card-meta">0{{ forloop.counter }} // {{ e.period }}</div>
+                <h3>{{ e.role }}</h3>
+                <p>{{ e.description|linebreaksbr }}</p>
               </div>
             </div>
           </div>
           {% endfor %}
         </div>
       </div>
-    </div>
-  </section>
-  {% endif %}
+    </section>
+    {% endif %}
 
-  {% if projects %}
-  <section class="sec" id="projects" data-theme="5">
-    <div class="sec-layout">
-      <div class="sec-rail reveal">
-        <div class="sec-index">06 // Selected Builds</div>
-        <div class="sec-head">
-          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <h2>Projects</h2>
+    {% if industries %}
+    <section class="sec" id="projects-clients" data-theme="2">
+      <div class="ind-header reveal">
+        <div class="ind-header-main">
+          <div class="sec-index">03 // Industry Impact</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8" />
+                <path d="M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+              </svg></span>
+            <h2>Projects &amp; Clients</h2>
+          </div>
+          <p class="ind-subtitle">Cross-industry consulting and digital transformation engagements—bridging executive
+            strategy, operational engineering, and modern technology delivery.</p>
+        </div>
+        <div class="ind-metrics">
+          <span class="ind-metric-pill"><strong>{{ industries|length }}</strong> INDUSTRIES</span>
+          <span class="ind-metric-pill"><strong>{{ total_engagements }}</strong> CLIENT ENGAGEMENTS</span>
         </div>
       </div>
-      <div class="grid">
-        {% for p in projects %}
-        <div class="card reveal">
-          <div class="card-row">
-            <img class="card-logo" src="{% static p.logo|default:'sitio/logos/role-tech.svg' %}" alt="{{ p.title }}" loading="lazy">
-            <div class="card-body">
-              <h3>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }} ↗</a>{% else %}{{ p.title }}{% endif %}</h3>
-              <p>{{ p.description }}</p>
+
+      <div class="filter-bar reveal">
+        <div class="filter-tabs" role="tablist" aria-label="Filter industries by sector">
+          <button class="ftab ind-ftab active" type="button" data-sector="all">ALL INDUSTRIES [{{ industries|length
+            }}]</button>
+          <button class="ftab ind-ftab" type="button" data-sector="industrial">INDUSTRIAL &amp; ENERGY</button>
+          <button class="ftab ind-ftab" type="button" data-sector="infrastructure">TRAVEL &amp; LOGISTICS</button>
+          <button class="ftab ind-ftab" type="button" data-sector="finance_tech">FINANCE &amp; TECH</button>
+          <button class="ftab ind-ftab" type="button" data-sector="public">PUBLIC &amp; GOVTECH</button>
+        </div>
+        <input class="filter-input" id="ind-search" type="search" placeholder="Search industry, stack, or metric..."
+          aria-label="Search industries and engagements">
+      </div>
+
+      <div class="ind-grid" id="ind-grid">
+        {% for ind in industries %}
+        <article class="card reveal ind-card" role="button" tabindex="0" aria-haspopup="dialog"
+          data-open-industry="{{ ind.slug }}" data-sector="{{ ind.sector_group }}"
+          data-search="{{ ind.name|lower }} {{ ind.description|lower }}{% for eng in ind.engagements %} {{ eng.client_profile|lower }} {{ eng.role_html|striptags|lower }} {{ eng.objectives_html|striptags|lower }} {% for a in eng.achievements_html %}{{ a|striptags|lower }} {% endfor %}{{ eng.tags|join:' '|lower }}{% endfor %}">
+          <div class="ind-media">
+            <img src="{% static ind.image %}" alt="{{ ind.name }} industry visual" loading="lazy">
+            <div class="ind-media-top">
+              <span class="ind-badge-num">{{ ind.index }} // INDUSTRY</span>
+              <span class="ind-ico" aria-hidden="true">
+                {% if ind.icon_key == 'automotive' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 14.5l1.8-4.5a2 2 0 0 1 1.85-1.26h10.7a2 2 0 0 1 1.85 1.26L21 14.5" />
+                  <path d="M2 14.5h20v3a1 1 0 0 1-1 1h-1.8M5.8 18.5H3a1 1 0 0 1-1-1v-3" />
+                  <circle cx="7.5" cy="18" r="2.2" />
+                  <circle cx="16.5" cy="18" r="2.2" />
+                  <path d="M9.7 18h4.6" />
+                </svg>
+                {% elif ind.icon_key == 'cpg' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
+                  <path d="M12 12L20 7M12 12v9.5M12 12L4 7" />
+                  <path d="M8 4.75l8 4.5" />
+                </svg>
+                {% elif ind.icon_key == 'agribusiness' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 21V7" />
+                  <path d="M12 13c-3.5 0-5.5-2.2-5.5-5.5 3.3 0 5.5 2.2 5.5 5.5z" />
+                  <path d="M12 10.5c3.5 0 5.5-2.2 5.5-5.5-3.3 0-5.5 2.2-5.5 5.5z" />
+                  <path d="M12 17.5c-2.8 0-4.5-1.7-4.5-4.2 2.6 0 4.5 1.7 4.5 4.2z" />
+                  <path d="M12 15.5c2.8 0 4.5-1.7 4.5-4.2-2.6 0-4.5 1.7-4.5 4.2z" />
+                  <path d="M6 21h12" />
+                </svg>
+                {% elif ind.icon_key == 'logistics' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="6" y="3" width="12" height="14" rx="3" />
+                  <path d="M6 10.5h12M9 6.5h6" />
+                  <circle cx="9" cy="14" r="1" fill="currentColor" />
+                  <circle cx="15" cy="14" r="1" fill="currentColor" />
+                  <path d="M8.5 17L6 21M15.5 17L18 21M7 19.5h10" />
+                </svg>
+                {% elif ind.icon_key == 'finance' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="12 2.5 3 7.5 21 7.5 12 2.5" />
+                  <line x1="3" y1="20.5" x2="21" y2="20.5" />
+                  <line x1="5" y1="17.5" x2="19" y2="17.5" />
+                  <line x1="6.5" y1="7.5" x2="6.5" y2="17.5" />
+                  <line x1="10.2" y1="7.5" x2="10.2" y2="17.5" />
+                  <line x1="13.8" y1="7.5" x2="13.8" y2="17.5" />
+                  <line x1="17.5" y1="7.5" x2="17.5" y2="17.5" />
+                </svg>
+                {% elif ind.icon_key == 'oilgas' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M7 21L10.5 4h3L17 21" />
+                  <path d="M4 21h16M12 2v2" />
+                  <path d="M9.3 10h5.4M8.2 15.5h7.6" />
+                  <path d="M9.3 10l6.5 5.5M14.7 10l-6.5 5.5" />
+                </svg>
+                {% elif ind.icon_key == 'govtech' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3v2" />
+                  <path d="M6 11a6 6 0 0 1 12 0" />
+                  <path d="M4 11h16v2.5H4z" />
+                  <line x1="6.5" y1="13.5" x2="6.5" y2="19" />
+                  <line x1="10.2" y1="13.5" x2="10.2" y2="19" />
+                  <line x1="13.8" y1="13.5" x2="13.8" y2="19" />
+                  <line x1="17.5" y1="13.5" x2="17.5" y2="19" />
+                  <line x1="3" y1="20.5" x2="21" y2="20.5" />
+                </svg>
+                {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+                  <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+                  <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19.1" />
+                  <path d="M12 14l-3 7h6l-3-7z" />
+                </svg>
+                {% endif %}
+              </span>
             </div>
           </div>
-        </div>
+          <div class="ind-body">
+            <h3>{{ ind.name }}</h3>
+            <p class="ind-desc">{{ ind.description }}</p>
+            <div class="ind-foot">
+              <span class="ind-count">{{ ind.engagement_count }} engagement{{ ind.engagement_count|pluralize }}</span>
+              <span class="ind-cta">Explore engagements <span class="arr">→</span></span>
+            </div>
+          </div>
+        </article>
         {% endfor %}
       </div>
+    </section>
+
+    <div class="ind-modal" id="ind-modal" role="dialog" aria-modal="true"
+      aria-label="Industry engagements case studies">
+      <div class="ind-dialog">
+        <div class="ind-dialog-top">
+          <div class="drawer-tabs" role="tablist" aria-label="Switch industry">
+            {% for ind in industries %}
+            <button class="dtab{% if forloop.first %} active{% endif %}" type="button" role="tab"
+              data-switch-industry="{{ ind.slug }}">{{ ind.index }} · {{ ind.short_name }}</button>
+            {% endfor %}
+          </div>
+          <button class="ind-close" type="button" id="ind-close" aria-label="Close case studies">✕ ESC</button>
+        </div>
+
+        <div class="ind-dialog-scroll" id="ind-dialog-scroll">
+          {% for ind in industries %}
+          <div class="drawer-panel{% if forloop.first %} active{% endif %}" data-industry-panel="{{ ind.slug }}">
+            <div class="drawer-hero">
+              <img class="drawer-hero-bg" src="{% static ind.image %}" alt="{{ ind.name }} backdrop" loading="lazy">
+              <div class="drawer-hero-inner">
+                <div class="drawer-eyebrow">
+                  <span>{{ ind.index }} // INDUSTRY IMPACT</span>
+                  <span>·</span>
+                  <span>{{ ind.engagement_count }} ANONYMIZED ENGAGEMENT{{ ind.engagement_count|pluralize:"S" }}</span>
+                </div>
+                <h3>{{ ind.name }}</h3>
+                <p>{{ ind.description }}</p>
+              </div>
+            </div>
+
+            <div class="eng-list">
+              {% for eng in ind.engagements %}
+              <div class="eng-card">
+                <div class="eng-top">
+                  <div>
+                    <div class="eng-kicker">CLIENT PROFILE // 0{{ forloop.counter }}</div>
+                    <h4 class="eng-client">{{ eng.client_profile }}</h4>
+                  </div>
+                  <div class="eng-role-box">{{ eng.role_html }}</div>
+                </div>
+
+                {% if eng.image %}
+                <div class="eng-split">
+                  <div>
+                    <div class="eng-block-label">Objectives</div>
+                    <p class="eng-obj">{{ eng.objectives_html }}</p>
+
+                    <div class="eng-block-label">Key Achievements &amp; Impact</div>
+                    <ul class="eng-bullets">
+                      {% for ach in eng.achievements_html %}
+                      <li>{{ ach }}</li>
+                      {% endfor %}
+                    </ul>
+
+                    <div class="eng-block-label">Methodologies &amp; Stack</div>
+                    <div class="chips">
+                      {% for tag in eng.tags %}
+                      <span class="chip">{{ tag }}</span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  <figure class="eng-figure">
+                    <div class="eng-photo-wrap">
+                      <img src="{% static eng.image %}" alt="{{ eng.image_caption|default:eng.client_profile }}"
+                        loading="lazy">
+                    </div>
+                    {% if eng.image_caption %}
+                    <figcaption class="eng-caption">
+                      <span class="eng-cap-tag">ON-SITE // FIELD OPS</span>
+                      <span>{{ eng.image_caption }}</span>
+                    </figcaption>
+                    {% endif %}
+                  </figure>
+                </div>
+                {% else %}
+                <div class="eng-block-label">Objectives</div>
+                <p class="eng-obj">{{ eng.objectives_html }}</p>
+
+                <div class="eng-block-label">Key Achievements &amp; Impact</div>
+                <ul class="eng-bullets">
+                  {% for ach in eng.achievements_html %}
+                  <li>{{ ach }}</li>
+                  {% endfor %}
+                </ul>
+
+                <div class="eng-block-label">Methodologies &amp; Stack</div>
+                <div class="chips">
+                  {% for tag in eng.tags %}
+                  <span class="chip">{{ tag }}</span>
+                  {% endfor %}
+                </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="drawer-nav-foot">
+          <button class="drawer-step-btn" type="button" id="ind-prev">← Previous industry</button>
+          <button class="drawer-step-btn" type="button" id="ind-next">Next industry →</button>
+        </div>
+      </div>
     </div>
-  </section>
+    {% endif %}
+
+    {% if skill_groups %}
+    <section class="sec" id="skills" data-theme="3">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">04 // Capabilities Matrix</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg></span>
+            <h2>Skills</h2>
+          </div>
+          <p class="rail-note">Multidisciplinary stack spanning strategy, agile product delivery, data science, AI
+            agents, and full-stack web engineering.</p>
+          {% if skill_links %}
+          <div class="rail-links">
+            {% for l in skill_links %}
+            <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+              {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'github' in l.label|lower
+              %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in
+              l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+              <span>{{ l.label }} ↗</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="grid">
+          {% for g in skill_groups %}
+          <div class="card reveal">
+            <div class="card-row center">
+              <img class="card-logo" src="{% static g.logo %}" alt="{{ g.category }}" loading="lazy">
+              <h3>{{ g.category }}</h3>
+            </div>
+            <div class="chips">
+              {% for s in g.items %}
+              <span class="chip">{% if s.logo %}<img src="{% static s.logo %}" alt="" loading="lazy">{% endif %}{{
+                s.name }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section class="sec" id="education" data-theme="4">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">05 // Academic Foundation</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                <path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" />
+                <line x1="22" y1="10" x2="22" y2="16" />
+              </svg></span>
+            <h2>Education</h2>
+          </div>
+          <p class="rail-note">University degrees and international scholarship postgraduate specialization across
+            Argentina and South Korea.</p>
+        </div>
+        <div class="stack">
+          {% for e in education %}
+          <div class="card reveal">
+            <div class="card-row">
+              <img class="card-logo" src="{% static e.logo|default:'sitio/logos/fiuba.jpg' %}" alt="{{ e.institution }}"
+                loading="lazy">
+              <div class="card-body">
+                <div class="card-meta">{{ e.institution }}{% if e.period %} · {{ e.period }}{% endif %}</div>
+                <h3>{{ e.degree }}</h3>
+                {% if e.url %}<a class="cred" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{
+                  e.url_label|default:"Show credential" }} ↗</a>{% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if courses %}
+    <section class="sec" id="certifications" data-theme="5">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">06 // Verified Credentials</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M8.5 14L7 22l5-2.5L17 22l-1.5-8" />
+              </svg></span>
+            <h2>Certifications</h2>
+          </div>
+          <p class="rail-note"><span id="cert-count">{{ courses|length }}</span> verified certifications across
+            consulting, project management, data science, AI, and web engineering.</p>
+        </div>
+        <div>
+          <div class="filter-bar reveal">
+            <div class="filter-tabs" role="tablist" aria-label="Filter certifications">
+              <button class="ftab active" type="button" data-filter="all">ALL [{{ courses|length }}]</button>
+              <button class="ftab" type="button" data-filter="data">DATA &amp; AI</button>
+              <button class="ftab" type="button" data-filter="web">WEB &amp; CODE</button>
+              <button class="ftab" type="button" data-filter="agile">CONSULTING &amp; AGILE</button>
+              <button class="ftab" type="button" data-filter="lang">ENGLISH</button>
+            </div>
+            <input class="filter-input" id="cert-search" type="search" placeholder="Search issuer or topic..."
+              aria-label="Search certifications">
+          </div>
+          <div class="grid sm" id="cert-grid">
+            {% for c in courses %}
+            <div class="card reveal cert-card"
+              data-text="{{ c.title|lower }} {{ c.provider|lower }} {{ c.year|lower }}">
+              <div class="card-row">
+                {% if c.logo %}<img class="card-logo" src="{% static c.logo %}" alt="{{ c.provider }}" loading="lazy">{%
+                endif %}
+                <div class="card-body">
+                  <h3>{{ c.title }}</h3>
+                  <p>{{ c.provider }}{% if c.year %} · {{ c.year }}{% endif %}</p>
+                  {% if c.url %}<a class="cred" href="{{ c.url }}" target="_blank" rel="noopener noreferrer">Show
+                    credential ↗</a>{% endif %}
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section class="sec" id="projects" data-theme="6">
+      <div class="sec-layout">
+        <div class="sec-rail reveal">
+          <div class="sec-index">07 // Selected Builds</div>
+          <div class="sec-head">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg></span>
+            <h2>Projects</h2>
+          </div>
+        </div>
+        <div class="grid">
+          {% for p in projects %}
+          <div class="card reveal">
+            <div class="card-row">
+              <img class="card-logo" src="{% static p.logo|default:'sitio/logos/role-tech.svg' %}" alt="{{ p.title }}"
+                loading="lazy">
+              <div class="card-body">
+                <h3>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }} ↗</a>{% else %}{{
+                  p.title }}{% endif %}</h3>
+                <p>{{ p.description }}</p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="sec cta" id="contact" data-theme="7">
+      <div class="cta-box reveal">
+        <div class="sec-index" style="justify-content:center">07 // Initiate Connection</div>
+        <div class="sec-head">
+          <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+            </svg></span>
+          <h2>Let's connect</h2>
+        </div>
+        <p style="color:var(--muted);max-width:520px;margin:0 auto 2rem">Open to management consulting engagements,
+          digital transformation leadership, and AI / software initiatives.</p>
+        <div class="btns">
+          {% for l in links %}
+          <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+            {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'pmi' in l.label|lower %}<img
+              class="btn-ico" src="{% static 'sitio/logos/tech-pmi.svg' %}" alt="">{% elif 'github' in l.label|lower
+            %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in
+            l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+            <span>{{ l.label }} ↗</span>
+          </a>
+          {% endfor %}
+          {% if profile.email %}
+          <a class="btn-mag btn-primary" href="mailto:{{ profile.email }}">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <polyline points="3 7 12 13 21 7" />
+            </svg>
+            <span>{{ profile.email }}</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© {{ profile.name }}</span>
+    <span>ENGINE // DJANGO · WEBGL NEURAL FIELD</span>
+  </footer>
+  {% else %}
+  <p style="padding:4rem;text-align:center;position:relative;z-index:10">No profile yet. Add one at <a href="/admin/"
+      style="color:#00e5ff">/admin/</a>.</p>
   {% endif %}
 
-  <section class="sec cta" id="contact" data-theme="6">
-    <div class="cta-box reveal">
-      <div class="sec-index" style="justify-content:center">06 // Initiate Connection</div>
-      <div class="sec-head">
-        <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-        <h2>Let's connect</h2>
-      </div>
-      <p style="color:var(--muted);max-width:520px;margin:0 auto 2rem">Open to management consulting engagements, digital transformation leadership, and AI / software initiatives.</p>
-      <div class="btns">
-        {% for l in links %}
-        <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
-          {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'pmi' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-pmi.svg' %}" alt="">{% elif 'github' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
-          <span>{{ l.label }} ↗</span>
-        </a>
-        {% endfor %}
-        {% if profile.email %}
-        <a class="btn-mag btn-primary" href="mailto:{{ profile.email }}">
-          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-          <span>{{ profile.email }}</span>
-        </a>
-        {% endif %}
-      </div>
-    </div>
-  </section>
-</main>
+  <script>
+    (() => {
+      // 1. Scroll reveal choreography + nav scroll-spy + scroll progress laser
+      const laser = document.getElementById('scroll-laser');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('show');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-<footer>
-  <span>© {{ profile.name }}</span>
-  <span>ENGINE // DJANGO · WEBGL NEURAL FIELD</span>
-</footer>
-{% else %}
-<p style="padding:4rem;text-align:center;position:relative;z-index:10">No profile yet. Add one at <a href="/admin/" style="color:#00e5ff">/admin/</a>.</p>
-{% endif %}
+      const navLinks = Array.from(document.querySelectorAll('#top-nav a[href^="#"]'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      let scrollRatio = 0;
 
-<script>
-(() => {
-  // 1. Scroll reveal choreography + nav scroll-spy + scroll progress laser
-  const laser = document.getElementById('scroll-laser');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('show');
-        io.unobserve(e.target);
+      const onScroll = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = Math.min(1, Math.max(0, window.scrollY / max));
+        if (laser) laser.style.transform = `scaleX(${scrollRatio})`;
+        const mid = window.scrollY + window.innerHeight * 0.36;
+        let activeId = '';
+        for (const s of sections) {
+          if (s.offsetTop <= mid) activeId = '#' + s.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeId));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Card radial spotlight tracking + magnetic buttons
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('pointermove', (ev) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
+        });
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.btn-mag').forEach(btn => {
+          btn.addEventListener('pointermove', (ev) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (ev.clientX - (r.left + r.width / 2)) * 0.22;
+            const dy = (ev.clientY - (r.top + r.height / 2)) * 0.28;
+            btn.style.transform = `translate(${dx}px, ${dy}px)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
+        });
       }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  const navLinks = Array.from(document.querySelectorAll('#top-nav a[href^="#"]'));
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  let scrollRatio = 0;
-
-  const onScroll = () => {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollRatio = Math.min(1, Math.max(0, window.scrollY / max));
-    if (laser) laser.style.transform = `scaleX(${scrollRatio})`;
-    const mid = window.scrollY + window.innerHeight * 0.36;
-    let activeId = '';
-    for (const s of sections) {
-      if (s.offsetTop <= mid) activeId = '#' + s.id;
-    }
-    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeId));
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // 2. Card radial spotlight tracking + magnetic buttons
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('pointermove', (ev) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
-      card.style.setProperty('--my', `${ev.clientY - r.top}px`);
-    });
-  });
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.btn-mag').forEach(btn => {
-      btn.addEventListener('pointermove', (ev) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (ev.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (ev.clientY - (r.top + r.height / 2)) * 0.28;
-        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      // 3. Instant filter for the 38 Verified Certifications
+      const tabs = document.querySelectorAll('#certifications .ftab');
+      const searchInput = document.getElementById('cert-search');
+      const certCards = Array.from(document.querySelectorAll('.cert-card'));
+      const certCount = document.getElementById('cert-count');
+      const RULES = {
+        all: () => true,
+        data: t => /(data|sql|power bi|tableau|python|ai|machine|mito|spark)/.test(t),
+        web: t => /(web|html|css|javascript|django|cs50|backend|node)/.test(t),
+        agile: t => /(agile|scrum|project|pmp|product|consulting|mckinsey|bcg|lean|iso|jira|trello|govtech|digital|industry)/.test(t),
+        lang: t => /(english|ielts|cambridge)/.test(t),
+      };
+      let activeCat = 'all';
+      const applyFilter = () => {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const fn = RULES[activeCat] || RULES.all;
+        let shown = 0;
+        certCards.forEach(c => {
+          const txt = c.dataset.text || '';
+          const ok = fn(txt) && (!q || txt.includes(q));
+          c.style.display = ok ? '' : 'none';
+          if (ok) { c.classList.add('show'); shown++; }
+        });
+        if (certCount) certCount.textContent = shown;
+      };
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeCat = tab.dataset.filter || 'all';
+          applyFilter();
+        });
       });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = '';
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+
+      // 3b. Projects & Clients — Industry filter + Interactive Case-Study Drawer
+      const indFilterTabs = document.querySelectorAll('.ind-ftab');
+      const indSearch = document.getElementById('ind-search');
+      const indCards = Array.from(document.querySelectorAll('.ind-card'));
+      let activeSector = 'all';
+
+      const applyIndFilter = () => {
+        const q = (indSearch ? indSearch.value : '').trim().toLowerCase();
+        indCards.forEach(card => {
+          const secOk = activeSector === 'all' || card.dataset.sector === activeSector;
+          const txt = card.dataset.search || '';
+          const qOk = !q || txt.includes(q);
+          const ok = secOk && qOk;
+          card.style.display = ok ? '' : 'none';
+          if (ok) card.classList.add('show');
+        });
+      };
+      indFilterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          indFilterTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeSector = tab.dataset.sector || 'all';
+          applyIndFilter();
+        });
       });
-    });
-  }
+      if (indSearch) indSearch.addEventListener('input', applyIndFilter);
 
-  // 3. Instant filter for the 38 Verified Certifications
-  const tabs = document.querySelectorAll('.ftab');
-  const searchInput = document.getElementById('cert-search');
-  const certCards = Array.from(document.querySelectorAll('.cert-card'));
-  const certCount = document.getElementById('cert-count');
-  const RULES = {
-    all: () => true,
-    data: t => /(data|sql|power bi|tableau|python|ai|machine|mito|spark)/.test(t),
-    web: t => /(web|html|css|javascript|django|cs50|backend|node)/.test(t),
-    agile: t => /(agile|scrum|project|pmp|product|consulting|mckinsey|bcg|lean|iso|jira|trello|govtech|digital|industry)/.test(t),
-    lang: t => /(english|ielts|cambridge)/.test(t),
-  };
-  let activeCat = 'all';
-  const applyFilter = () => {
-    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    const fn = RULES[activeCat] || RULES.all;
-    let shown = 0;
-    certCards.forEach(c => {
-      const txt = c.dataset.text || '';
-      const ok = fn(txt) && (!q || txt.includes(q));
-      c.style.display = ok ? '' : 'none';
-      if (ok) { c.classList.add('show'); shown++; }
-    });
-    if (certCount) certCount.textContent = shown;
-  };
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      activeCat = tab.dataset.filter || 'all';
-      applyFilter();
-    });
-  });
-  if (searchInput) searchInput.addEventListener('input', applyFilter);
+      const indModal = document.getElementById('ind-modal');
+      const indClose = document.getElementById('ind-close');
+      const indScroll = document.getElementById('ind-dialog-scroll');
+      const indPrev = document.getElementById('ind-prev');
+      const indNext = document.getElementById('ind-next');
+      const switchBtns = Array.from(document.querySelectorAll('[data-switch-industry]'));
+      const panels = Array.from(document.querySelectorAll('[data-industry-panel]'));
+      const slugs = switchBtns.map(b => b.dataset.switchIndustry);
+      let currentSlug = slugs[0] || '';
+      let lastTrigger = null;
 
-  // 4. Lusion / Devin AI inspired interactive WebGL 3D Neural Lattice & Volumetric Nebula
-  const canvas = document.getElementById('webgl-stage');
-  if (!canvas) return;
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
-  if (!gl) return;
+      const showIndustry = (slug) => {
+        if (!slugs.includes(slug)) return;
+        currentSlug = slug;
+        switchBtns.forEach(btn => {
+          const active = btn.dataset.switchIndustry === slug;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+        panels.forEach(p => p.classList.toggle('active', p.dataset.industryPanel === slug));
+        if (indScroll) indScroll.scrollTop = 0;
+      };
 
-  const compile = (type, src) => {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    return sh;
-  };
-  const link = (vs, fs) => {
-    const pr = gl.createProgram();
-    gl.attachShader(pr, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(pr);
-    return pr;
-  };
+      const openIndustryModal = (slug, triggerEl) => {
+        if (!indModal) return;
+        lastTrigger = triggerEl || document.activeElement;
+        showIndustry(slug);
+        indModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (indClose) indClose.focus();
+      };
 
-  // Pass 1: Fullscreen volumetric cyber-nebula shader
-  const bgProg = link(
-    `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`,
-    `precision mediump float;
+      const closeIndustryModal = () => {
+        if (!indModal || !indModal.classList.contains('open')) return;
+        indModal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      };
+
+      const stepIndustry = (delta) => {
+        if (!slugs.length) return;
+        const idx = Math.max(0, slugs.indexOf(currentSlug));
+        const nextIdx = (idx + delta + slugs.length) % slugs.length;
+        showIndustry(slugs[nextIdx]);
+      };
+
+      indCards.forEach(card => {
+        const slug = card.dataset.openIndustry;
+        card.addEventListener('click', () => openIndustryModal(slug, card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openIndustryModal(slug, card);
+          }
+        });
+      });
+
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => showIndustry(btn.dataset.switchIndustry));
+      });
+      if (indPrev) indPrev.addEventListener('click', () => stepIndustry(-1));
+      if (indNext) indNext.addEventListener('click', () => stepIndustry(1));
+      if (indClose) indClose.addEventListener('click', closeIndustryModal);
+      if (indModal) {
+        indModal.addEventListener('click', (e) => {
+          if (e.target === indModal) closeIndustryModal();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (!indModal || !indModal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeIndustryModal();
+        else if (e.key === 'ArrowLeft') stepIndustry(-1);
+        else if (e.key === 'ArrowRight') stepIndustry(1);
+      });
+
+      // 4. Lusion / Devin AI inspired interactive WebGL 3D Neural Lattice & Volumetric Nebula
+      const canvas = document.getElementById('webgl-stage');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+      if (!gl) return;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      };
+      const link = (vs, fs) => {
+        const pr = gl.createProgram();
+        gl.attachShader(pr, compile(gl.VERTEX_SHADER, vs));
+        gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(pr);
+        return pr;
+      };
+
+      // Pass 1: Fullscreen volumetric cyber-nebula shader
+      const bgProg = link(
+        `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`,
+        `precision mediump float;
      uniform vec2 uRes;
      uniform vec2 uMouse;
      uniform float uTime;
@@ -1109,15 +2322,15 @@
        float vig = smoothstep(1.35, 0.2, length(uv));
        gl_FragColor = vec4(col * (0.55 + 0.45 * vig), 1.0);
      }`
-  );
+      );
 
-  const quadBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
-  // Pass 2: 3D Neural Particle & Synaptic Filament Lattice
-  const ptProg = link(
-    `attribute vec3 aPos;
+      // Pass 2: 3D Neural Particle & Synaptic Filament Lattice
+      const ptProg = link(
+        `attribute vec3 aPos;
      attribute float aSeed;
      uniform float uAspect;
      uniform float uSize;
@@ -1131,7 +2344,7 @@
        vAlpha = clamp((2.3 - aPos.z) * 0.36, 0.08, 0.88);
        vCol = mix(uColor, vec3(0.55, 0.42, 1.0), aSeed);
      }`,
-    `precision mediump float;
+        `precision mediump float;
      varying float vAlpha;
      varying vec3 vCol;
      void main(){
@@ -1141,10 +2354,10 @@
        float core = pow(1.0 - r, 2.2);
        gl_FragColor = vec4(vCol, core * vAlpha);
      }`
-  );
+      );
 
-  const lineProg = link(
-    `attribute vec3 aPos;
+      const lineProg = link(
+        `attribute vec3 aPos;
      attribute float aAlpha;
      uniform float uAspect;
      varying float vA;
@@ -1153,169 +2366,170 @@
        gl_Position = vec4(aPos.x / (z * uAspect) * 1.75, aPos.y / z * 1.75, 0.0, 1.0);
        vA = aAlpha;
      }`,
-    `precision mediump float;
+        `precision mediump float;
      varying float vA;
      void main(){
        gl_FragColor = vec4(0.15, 0.78, 1.0, vA);
      }`
-  );
+      );
 
-  const N = 135;
-  const basePts = [];
-  const seeds = new Float32Array(N);
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2;
-    const rad = Math.sqrt(1 - y * y);
-    const th = golden * i;
-    const shell = 1.15 + (i % 5) * 0.14;
-    basePts.push([Math.cos(th) * rad * shell, y * shell, Math.sin(th) * rad * shell]);
-    seeds[i] = (i % 17) / 17;
-  }
-
-  const posArr = new Float32Array(N * 3);
-  const maxLines = 420;
-  const linePos = new Float32Array(maxLines * 6);
-  const lineAlpha = new Float32Array(maxLines * 2);
-
-  const posBuf = gl.createBuffer();
-  const seedBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
-
-  const linePosBuf = gl.createBuffer();
-  const lineAlphaBuf = gl.createBuffer();
-
-  let w = 1, h = 1, dpr = 1;
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.max(1, Math.floor(window.innerWidth * dpr));
-    h = Math.max(1, Math.floor(window.innerHeight * dpr));
-    canvas.width = w;
-    canvas.height = h;
-    gl.viewport(0, 0, w, h);
-  };
-  window.addEventListener('resize', resize);
-  resize();
-
-  let tx = 0, ty = 0, mx = 0, my = 0, sSmooth = 0;
-  window.addEventListener('pointermove', (e) => {
-    tx = (e.clientX / window.innerWidth) * 2 - 1;
-    ty = -((e.clientY / window.innerHeight) * 2 - 1);
-  }, { passive: true });
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = performance.now();
-
-  const frame = (now) => {
-    const t = reduced ? 0.5 : (now - start) * 0.001;
-    mx += (tx - mx) * 0.055;
-    my += (ty - my) * 0.055;
-    sSmooth += (scrollRatio - sSmooth) * 0.07;
-
-    // 1) Background shader
-    gl.disable(gl.BLEND);
-    gl.useProgram(bgProg);
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    const pLoc = gl.getAttribLocation(bgProg, 'p');
-    gl.enableVertexAttribArray(pLoc);
-    gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform2f(gl.getUniformLocation(bgProg, 'uRes'), w, h);
-    gl.uniform2f(gl.getUniformLocation(bgProg, 'uMouse'), mx, my);
-    gl.uniform1f(gl.getUniformLocation(bgProg, 'uTime'), t);
-    gl.uniform1f(gl.getUniformLocation(bgProg, 'uScroll'), sSmooth);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    // 2) Rotate & morph 3D neural field based on scroll & mouse
-    const ay = t * 0.16 + sSmooth * 2.6 + mx * 0.45;
-    const ax = Math.sin(t * 0.11) * 0.25 + sSmooth * 0.9 - my * 0.35;
-    const cy = Math.cos(ay), sy = Math.sin(ay);
-    const cx = Math.cos(ax), sx = Math.sin(ax);
-    const twist = sSmooth * 1.1;
-
-    for (let i = 0; i < N; i++) {
-      const b = basePts[i];
-      const wave = Math.sin(t * 0.9 + i * 0.37) * 0.07;
-      const tw = twist * b[1];
-      const ctw = Math.cos(tw), stw = Math.sin(tw);
-      let x = (b[0] * ctw - b[2] * stw) * (1 + wave);
-      let y = b[1] * (1 + wave * 0.8);
-      let z = (b[0] * stw + b[2] * ctw) * (1 + wave);
-
-      // Rotate Y then X
-      const x1 = x * cy + z * sy;
-      const z1 = -x * sy + z * cy;
-      const y2 = y * cx - z1 * sx;
-      const z2 = y * sx + z1 * cx;
-
-      posArr[i * 3] = x1;
-      posArr[i * 3 + 1] = y2;
-      posArr[i * 3 + 2] = z2;
-    }
-
-    // Build synaptic filaments for nearby 3D nodes
-    let lc = 0;
-    const thresh2 = 0.44 * 0.44;
-    for (let i = 0; i < N && lc < maxLines; i++) {
-      const ix = posArr[i * 3], iy = posArr[i * 3 + 1], iz = posArr[i * 3 + 2];
-      for (let j = i + 1; j < N && lc < maxLines; j++) {
-        const dx = ix - posArr[j * 3], dy = iy - posArr[j * 3 + 1], dz = iz - posArr[j * 3 + 2];
-        const d2 = dx * dx + dy * dy + dz * dz;
-        if (d2 < thresh2) {
-          const a = (1 - Math.sqrt(d2) / 0.44) * 0.22;
-          const o = lc * 6;
-          linePos[o] = ix; linePos[o + 1] = iy; linePos[o + 2] = iz;
-          linePos[o + 3] = posArr[j * 3]; linePos[o + 4] = posArr[j * 3 + 1]; linePos[o + 5] = posArr[j * 3 + 2];
-          lineAlpha[lc * 2] = a; lineAlpha[lc * 2 + 1] = a;
-          lc++;
-        }
+      const N = 135;
+      const basePts = [];
+      const seeds = new Float32Array(N);
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;
+        const rad = Math.sqrt(1 - y * y);
+        const th = golden * i;
+        const shell = 1.15 + (i % 5) * 0.14;
+        basePts.push([Math.cos(th) * rad * shell, y * shell, Math.sin(th) * rad * shell]);
+        seeds[i] = (i % 17) / 17;
       }
-    }
 
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    const aspect = w / h;
+      const posArr = new Float32Array(N * 3);
+      const maxLines = 420;
+      const linePos = new Float32Array(maxLines * 6);
+      const lineAlpha = new Float32Array(maxLines * 2);
 
-    if (lc > 0) {
-      gl.useProgram(lineProg);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uAspect'), aspect);
-      const lpLoc = gl.getAttribLocation(lineProg, 'aPos');
-      gl.bindBuffer(gl.ARRAY_BUFFER, linePosBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, linePos.subarray(0, lc * 6), gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(lpLoc);
-      gl.vertexAttribPointer(lpLoc, 3, gl.FLOAT, false, 0, 0);
+      const posBuf = gl.createBuffer();
+      const seedBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
 
-      const laLoc = gl.getAttribLocation(lineProg, 'aAlpha');
-      gl.bindBuffer(gl.ARRAY_BUFFER, lineAlphaBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, lineAlpha.subarray(0, lc * 2), gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(laLoc);
-      gl.vertexAttribPointer(laLoc, 1, gl.FLOAT, false, 0, 0);
+      const linePosBuf = gl.createBuffer();
+      const lineAlphaBuf = gl.createBuffer();
 
-      gl.drawArrays(gl.LINES, 0, lc * 2);
-    }
+      let w = 1, h = 1, dpr = 1;
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      };
+      window.addEventListener('resize', resize);
+      resize();
 
-    gl.useProgram(ptProg);
-    gl.uniform1f(gl.getUniformLocation(ptProg, 'uAspect'), aspect);
-    gl.uniform1f(gl.getUniformLocation(ptProg, 'uSize'), 15.0 * dpr);
-    gl.uniform3f(gl.getUniformLocation(ptProg, 'uColor'), 0.0, 0.9, 1.0);
+      let tx = 0, ty = 0, mx = 0, my = 0, sSmooth = 0;
+      window.addEventListener('pointermove', (e) => {
+        tx = (e.clientX / window.innerWidth) * 2 - 1;
+        ty = -((e.clientY / window.innerHeight) * 2 - 1);
+      }, { passive: true });
 
-    const apLoc = gl.getAttribLocation(ptProg, 'aPos');
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, posArr, gl.DYNAMIC_DRAW);
-    gl.enableVertexAttribArray(apLoc);
-    gl.vertexAttribPointer(apLoc, 3, gl.FLOAT, false, 0, 0);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
 
-    const asLoc = gl.getAttribLocation(ptProg, 'aSeed');
-    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
-    gl.enableVertexAttribArray(asLoc);
-    gl.vertexAttribPointer(asLoc, 1, gl.FLOAT, false, 0, 0);
+      const frame = (now) => {
+        const t = reduced ? 0.5 : (now - start) * 0.001;
+        mx += (tx - mx) * 0.055;
+        my += (ty - my) * 0.055;
+        sSmooth += (scrollRatio - sSmooth) * 0.07;
 
-    gl.drawArrays(gl.POINTS, 0, N);
+        // 1) Background shader
+        gl.disable(gl.BLEND);
+        gl.useProgram(bgProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        const pLoc = gl.getAttribLocation(bgProg, 'p');
+        gl.enableVertexAttribArray(pLoc);
+        gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(gl.getUniformLocation(bgProg, 'uRes'), w, h);
+        gl.uniform2f(gl.getUniformLocation(bgProg, 'uMouse'), mx, my);
+        gl.uniform1f(gl.getUniformLocation(bgProg, 'uTime'), t);
+        gl.uniform1f(gl.getUniformLocation(bgProg, 'uScroll'), sSmooth);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    if (!reduced) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-})();
-</script>
+        // 2) Rotate & morph 3D neural field based on scroll & mouse
+        const ay = t * 0.16 + sSmooth * 2.6 + mx * 0.45;
+        const ax = Math.sin(t * 0.11) * 0.25 + sSmooth * 0.9 - my * 0.35;
+        const cy = Math.cos(ay), sy = Math.sin(ay);
+        const cx = Math.cos(ax), sx = Math.sin(ax);
+        const twist = sSmooth * 1.1;
+
+        for (let i = 0; i < N; i++) {
+          const b = basePts[i];
+          const wave = Math.sin(t * 0.9 + i * 0.37) * 0.07;
+          const tw = twist * b[1];
+          const ctw = Math.cos(tw), stw = Math.sin(tw);
+          let x = (b[0] * ctw - b[2] * stw) * (1 + wave);
+          let y = b[1] * (1 + wave * 0.8);
+          let z = (b[0] * stw + b[2] * ctw) * (1 + wave);
+
+          // Rotate Y then X
+          const x1 = x * cy + z * sy;
+          const z1 = -x * sy + z * cy;
+          const y2 = y * cx - z1 * sx;
+          const z2 = y * sx + z1 * cx;
+
+          posArr[i * 3] = x1;
+          posArr[i * 3 + 1] = y2;
+          posArr[i * 3 + 2] = z2;
+        }
+
+        // Build synaptic filaments for nearby 3D nodes
+        let lc = 0;
+        const thresh2 = 0.44 * 0.44;
+        for (let i = 0; i < N && lc < maxLines; i++) {
+          const ix = posArr[i * 3], iy = posArr[i * 3 + 1], iz = posArr[i * 3 + 2];
+          for (let j = i + 1; j < N && lc < maxLines; j++) {
+            const dx = ix - posArr[j * 3], dy = iy - posArr[j * 3 + 1], dz = iz - posArr[j * 3 + 2];
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < thresh2) {
+              const a = (1 - Math.sqrt(d2) / 0.44) * 0.22;
+              const o = lc * 6;
+              linePos[o] = ix; linePos[o + 1] = iy; linePos[o + 2] = iz;
+              linePos[o + 3] = posArr[j * 3]; linePos[o + 4] = posArr[j * 3 + 1]; linePos[o + 5] = posArr[j * 3 + 2];
+              lineAlpha[lc * 2] = a; lineAlpha[lc * 2 + 1] = a;
+              lc++;
+            }
+          }
+        }
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        const aspect = w / h;
+
+        if (lc > 0) {
+          gl.useProgram(lineProg);
+          gl.uniform1f(gl.getUniformLocation(lineProg, 'uAspect'), aspect);
+          const lpLoc = gl.getAttribLocation(lineProg, 'aPos');
+          gl.bindBuffer(gl.ARRAY_BUFFER, linePosBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, linePos.subarray(0, lc * 6), gl.DYNAMIC_DRAW);
+          gl.enableVertexAttribArray(lpLoc);
+          gl.vertexAttribPointer(lpLoc, 3, gl.FLOAT, false, 0, 0);
+
+          const laLoc = gl.getAttribLocation(lineProg, 'aAlpha');
+          gl.bindBuffer(gl.ARRAY_BUFFER, lineAlphaBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, lineAlpha.subarray(0, lc * 2), gl.DYNAMIC_DRAW);
+          gl.enableVertexAttribArray(laLoc);
+          gl.vertexAttribPointer(laLoc, 1, gl.FLOAT, false, 0, 0);
+
+          gl.drawArrays(gl.LINES, 0, lc * 2);
+        }
+
+        gl.useProgram(ptProg);
+        gl.uniform1f(gl.getUniformLocation(ptProg, 'uAspect'), aspect);
+        gl.uniform1f(gl.getUniformLocation(ptProg, 'uSize'), 15.0 * dpr);
+        gl.uniform3f(gl.getUniformLocation(ptProg, 'uColor'), 0.0, 0.9, 1.0);
+
+        const apLoc = gl.getAttribLocation(ptProg, 'aPos');
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, posArr, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(apLoc);
+        gl.vertexAttribPointer(apLoc, 3, gl.FLOAT, false, 0, 0);
+
+        const asLoc = gl.getAttribLocation(ptProg, 'aSeed');
+        gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+        gl.enableVertexAttribArray(asLoc);
+        gl.vertexAttribPointer(asLoc, 1, gl.FLOAT, false, 0, 0);
+
+        gl.drawArrays(gl.POINTS, 0, N);
+
+        if (!reduced) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
+
 </html>
