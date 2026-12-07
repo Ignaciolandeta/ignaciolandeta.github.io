@@ -1634,8 +1634,9 @@
 
       <div class="filter-bar reveal">
         <div class="filter-tabs" role="tablist" aria-label="Filter industries by sector">
-          <button class="ftab ind-ftab active" type="button" data-sector="all">ALL INDUSTRIES [{{ industries|length
-            }}]</button>
+          <button class="ftab ind-ftab active" type="button" data-sector="all">
+            ALL INDUSTRIES [{{ industries|length }}]
+          </button>
           <button class="ftab ind-ftab" type="button" data-sector="industrial">INDUSTRIAL &amp; ENERGY</button>
           <button class="ftab ind-ftab" type="button" data-sector="infrastructure">TRAVEL &amp; LOGISTICS</button>
           <button class="ftab ind-ftab" type="button" data-sector="finance_tech">FINANCE &amp; TECH</button>
@@ -1649,7 +1650,7 @@
         {% for ind in industries %}
         <article class="card reveal ind-card" role="button" tabindex="0" aria-haspopup="dialog"
           data-open-industry="{{ ind.slug }}" data-sector="{{ ind.sector_group }}"
-          data-search="{{ ind.name|lower }} {{ ind.description|lower }}{% for eng in ind.engagements %} {{ eng.client_profile|lower }} {{ eng.role_html|striptags|lower }} {{ eng.objectives_html|striptags|lower }} {% for a in eng.achievements_html %}{{ a|striptags|lower }} {% endfor %}{{ eng.tags|join:' '|lower }}{% endfor %}">
+          data-search="{{ ind.search_text }}">
           <div class="ind-media">
             <img src="{% static ind.image %}" alt="{{ ind.name }} industry visual" loading="lazy">
             <div class="ind-media-top">
@@ -1874,9 +1875,13 @@
           <div class="rail-links">
             {% for l in skill_links %}
             <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
-              {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'github' in l.label|lower
-              %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in
-              l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+              {% if l.logo %}
+              <img class="btn-ico" src="{% static l.logo %}" alt="">
+              {% elif 'github' in l.label|lower %}
+              <img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">
+              {% elif 'youtube' in l.label|lower %}
+              <img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">
+              {% endif %}
               <span>{{ l.label }} ↗</span>
             </a>
             {% endfor %}
@@ -1892,8 +1897,10 @@
             </div>
             <div class="chips">
               {% for s in g.items %}
-              <span class="chip">{% if s.logo %}<img src="{% static s.logo %}" alt="" loading="lazy">{% endif %}{{
-                s.name }}</span>
+              <span class="chip">
+                {% if s.logo %}<img src="{% static s.logo %}" alt="" loading="lazy">{% endif %}
+                {{ s.name }}
+              </span>
               {% endfor %}
             </div>
           </div>
@@ -1929,8 +1936,11 @@
               <div class="card-body">
                 <div class="card-meta">{{ e.institution }}{% if e.period %} · {{ e.period }}{% endif %}</div>
                 <h3>{{ e.degree }}</h3>
-                {% if e.url %}<a class="cred" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{
-                  e.url_label|default:"Show credential" }} ↗</a>{% endif %}
+                {% if e.url %}
+                <a class="cred" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">
+                  {{ e.url_label|default:"Show credential" }} ↗
+                </a>
+                {% endif %}
               </div>
             </div>
           </div>
@@ -1973,8 +1983,9 @@
             <div class="card reveal cert-card"
               data-text="{{ c.title|lower }} {{ c.provider|lower }} {{ c.year|lower }}">
               <div class="card-row">
-                {% if c.logo %}<img class="card-logo" src="{% static c.logo %}" alt="{{ c.provider }}" loading="lazy">{%
-                endif %}
+                {% if c.logo %}
+                <img class="card-logo" src="{% static c.logo %}" alt="{{ c.provider }}" loading="lazy">
+                {% endif %}
                 <div class="card-body">
                   <h3>{{ c.title }}</h3>
                   <p>{{ c.provider }}{% if c.year %} · {{ c.year }}{% endif %}</p>
@@ -2011,8 +2022,13 @@
               <img class="card-logo" src="{% static p.logo|default:'sitio/logos/role-tech.svg' %}" alt="{{ p.title }}"
                 loading="lazy">
               <div class="card-body">
-                <h3>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }} ↗</a>{% else %}{{
-                  p.title }}{% endif %}</h3>
+                <h3>
+                  {% if p.url %}
+                  <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }} ↗</a>
+                  {% else %}
+                  {{ p.title }}
+                  {% endif %}
+                </h3>
                 <p>{{ p.description }}</p>
               </div>
             </div>
@@ -2039,10 +2055,15 @@
         <div class="btns">
           {% for l in links %}
           <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
-            {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'pmi' in l.label|lower %}<img
-              class="btn-ico" src="{% static 'sitio/logos/tech-pmi.svg' %}" alt="">{% elif 'github' in l.label|lower
-            %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in
-            l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+            {% if l.logo %}
+            <img class="btn-ico" src="{% static l.logo %}" alt="">
+            {% elif 'pmi' in l.label|lower %}
+            <img class="btn-ico" src="{% static 'sitio/logos/tech-pmi.svg' %}" alt="">
+            {% elif 'github' in l.label|lower %}
+            <img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">
+            {% elif 'youtube' in l.label|lower %}
+            <img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">
+            {% endif %}
             <span>{{ l.label }} ↗</span>
           </a>
           {% endfor %}

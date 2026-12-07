@@ -48,6 +48,9 @@ def inicio(request):
                 "image_caption": eng.image_caption,
             })
         total_engagements += len(eng_items)
+        search_parts = [ind.name, ind.description]
+        for eng in ind.engagements.all():
+            search_parts.extend([eng.client_profile, eng.role, eng.objectives, *eng.achievements, *eng.tags])
         industries.append({
             "index": f"{idx:02d}",
             "slug": ind.slug,
@@ -59,6 +62,7 @@ def inicio(request):
             "icon_key": ind.icon_key,
             "engagement_count": len(eng_items),
             "engagements": eng_items,
+            "search_text": " ".join(search_parts).lower(),
         })
 
     return render(request, "sitio/inicio.html", {
