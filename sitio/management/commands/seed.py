@@ -145,7 +145,7 @@ class Command(BaseCommand):
     help = "Load personal profile data (idempotent)."
 
     def handle(self, *args, **opts):
-        for m in (Experience, Education, Course, Skill):
+        for m in (Experience, Education, Course, Skill, Link):
             m.objects.all().delete()
         Profile.objects.all().delete()
         Profile.objects.create(
@@ -162,7 +162,12 @@ class Command(BaseCommand):
         for cat, items in SKILLS.items():
             for i, s in enumerate(items):
                 Skill.objects.create(name=s, category=cat, logo=SKILL_LOGOS.get(s, ""), order=i)
-        Link.objects.update_or_create(label="LinkedIn", defaults=dict(
-            url="https://ar.linkedin.com/in/ignacio-landeta-08b05834",
-            logo="sitio/logos/tech-linkedin.svg"))
+        links = [
+            ("LinkedIn", "https://ar.linkedin.com/in/ignacio-landeta-08b05834", "sitio/logos/tech-linkedin.svg", "connect", 0),
+            ("PMI", "https://community.pmi.org/profile/ignaciolandeta", "sitio/logos/tech-pmi.svg", "connect", 1),
+            ("GitHub", "https://github.com/Ignaciolandeta?tab=projects", "sitio/logos/tech-github.svg", "skills", 0),
+            ("YouTube", "https://www.youtube.com/@ignaciolandeta-techenginee7664", "sitio/logos/tech-youtube.svg", "skills", 1),
+        ]
+        for label, url, logo, section, order in links:
+            Link.objects.create(label=label, url=url, logo=logo, section=section, order=order)
         self.stdout.write("Loaded.")

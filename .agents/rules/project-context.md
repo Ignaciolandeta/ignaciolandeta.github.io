@@ -18,5 +18,4 @@
 - Admin: `/admin/` (create user with `createsuperuser`).
 
 ## Pending
-- Add YouTube and GitHub links (`Link` model).
 - Add richer descriptions to the experience entries.

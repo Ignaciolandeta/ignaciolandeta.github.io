@@ -28,6 +28,7 @@ def inicio(request):
         "education": Education.objects.all(),
         "courses": Course.objects.all(),
         "skill_groups": skill_groups,
+        "skill_links": Link.objects.filter(section="skills"),
         "projects": Project.objects.all(),
-        "links": Link.objects.all(),
+        "links": Link.objects.filter(section="connect"),
     })

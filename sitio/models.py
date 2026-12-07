@@ -86,13 +86,18 @@ class Project(models.Model):
 
 
 class Link(models.Model):
-    label = models.CharField(max_length=60, help_text="LinkedIn, YouTube, GitHub...")
+    SECTION_CHOICES = [
+        ("connect", "Connect"),
+        ("skills", "Skills"),
+    ]
+    label = models.CharField(max_length=60, help_text="LinkedIn, PMI, GitHub, YouTube...")
     url = models.URLField()
     logo = models.CharField(max_length=200, blank=True, help_text="Optional link icon static path")
+    section = models.CharField(max_length=20, choices=SECTION_CHOICES, default="connect")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
-        ordering = ["order"]
+        ordering = ["section", "order"]
 
     def __str__(self):
-        return self.label
+        return f"{self.label} ({self.section})"

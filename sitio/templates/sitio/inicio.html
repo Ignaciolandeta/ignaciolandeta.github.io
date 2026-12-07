@@ -384,6 +384,16 @@
       font-size: 0.93rem;
       margin: 0.75rem 0 0;
     }
+    .rail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+    .rail-links .btn-mag {
+      padding: 0.58rem 1.1rem;
+      font-size: 0.86rem;
+    }
 
     /* Pointer-reactive spotlight cards */
     .stack { display: flex; flex-direction: column; gap: 1rem; }
@@ -788,6 +798,16 @@
           <h2>Skills</h2>
         </div>
         <p class="rail-note">Multidisciplinary stack spanning strategy, agile product delivery, data science, AI agents, and full-stack web engineering.</p>
+        {% if skill_links %}
+        <div class="rail-links">
+          {% for l in skill_links %}
+          <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+            {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'github' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+            <span>{{ l.label }} ↗</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
       <div class="grid">
         {% for g in skill_groups %}
@@ -915,8 +935,8 @@
       <p style="color:var(--muted);max-width:520px;margin:0 auto 2rem">Open to management consulting engagements, digital transformation leadership, and AI / software initiatives.</p>
       <div class="btns">
         {% for l in links %}
-        <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener">
-          {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'github' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
+        <a class="btn-mag btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+          {% if l.logo %}<img class="btn-ico" src="{% static l.logo %}" alt="">{% elif 'pmi' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-pmi.svg' %}" alt="">{% elif 'github' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-github.svg' %}" alt="">{% elif 'youtube' in l.label|lower %}<img class="btn-ico" src="{% static 'sitio/logos/tech-youtube.svg' %}" alt="">{% endif %}
           <span>{{ l.label }} ↗</span>
         </a>
         {% endfor %}
